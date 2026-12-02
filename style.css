@@ -193,3 +193,6 @@ h1, h2 { margin: 0; }
   .corner-tl, .corner-tr { top: 20px; }
   .corner-bl, .corner-br { bottom: 20px; }
 }
+.credit { margin-top: 28px; text-align: center; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.credit p { margin: 0; }
+.credit strong { color: var(--ink-2); font-weight: 700; }

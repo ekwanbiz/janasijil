@@ -1,5 +1,5 @@
 // Baca senarai nama + IC yang ditampal dari Excel / APDM / Word.
-import { formatIC } from './ic.js?v=20261202c';
+import { formatIC } from './ic.js?v=20261202d';
 
 const SCIENTIFIC = /^\d+(\.\d+)?e\+\d+$/i;
 

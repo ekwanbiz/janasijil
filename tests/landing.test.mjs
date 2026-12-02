@@ -37,3 +37,9 @@ test('front card has a certificate-style frame with four corner ornaments', () =
   assert.equal((html.match(/class="corner corner-(tl|tr|bl|br)"/g) || []).length, 4);
   assert.match(read('style.css'), /\.cert-frame\s*\{/);
 });
+
+test('front page credits the developer at the bottom', () => {
+  const html = read('index.html');
+  assert.match(html, /<footer class="credit">[\s\S]*Dibangunkan oleh <strong>Khairul Ikhwan bin Idris<\/strong>[\s\S]*SMK Rantau Panjang[\s\S]*<\/footer>/);
+  assert.ok(html.indexOf('class="credit"') > html.indexOf('class="hero cert-frame"'));
+});
