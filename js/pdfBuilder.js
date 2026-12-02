@@ -1,6 +1,6 @@
 // Jana satu PDF mengandungi semua sijil. Pustaka (pdf-lib, fontkit) disuntik
 // supaya kod yang sama berjalan dalam browser dan dalam ujian Node.
-import { pageSize, boxToPdfRect, fitFontSize } from './layout.js?v=20261202d';
+import { pageSize, boxToPdfRect, fitFontSize } from './layout.js?v=20261202e';
 
 function dataUrlToBytes(dataUrl) {
   const [head, b64] = dataUrl.split(',');

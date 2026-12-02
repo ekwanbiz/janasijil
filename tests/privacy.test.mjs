@@ -70,3 +70,8 @@ test('step 1 has a Buang button to remove the certificate image', () => {
   assert.match(read('app.html'), /<button type="button" class="btn btn-sm btn-danger" id="removeImageBtn" hidden>Buang<\/button>/);
   assert.match(read('js/app.js'), /removeImageBtn/);
 });
+
+test('empty preview has no "Belum ada gambar sijil" message', () => {
+  assert.doesNotMatch(read('js/editor.js'), /Belum ada gambar sijil/);
+  assert.doesNotMatch(read('js/editor.js'), /stage-empty/);
+});

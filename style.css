@@ -133,7 +133,6 @@ h1, h2 { margin: 0; }
 .stage { position: relative; width: 100%; background: #fff; box-shadow: 0 8px 28px rgba(31,42,40,0.16); overflow: visible; user-select: none; touch-action: none; }
 .stage-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
 .stage.teks .stage-img { opacity: 0.35; }
-.stage-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--muted); font-size: 14px; border: 2px dashed var(--line-2); }
 .stage-badge { position: absolute; left: 12px; top: 12px; padding: 6px 10px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 600; z-index: 3; }
 .box { position: absolute; border: 2px dashed var(--teal); background: rgba(15,118,110,0.06); display: flex; align-items: center; justify-content: center; cursor: move; z-index: 2; }
 .box.ic { border-color: var(--ic); background: rgba(180,83,9,0.05); }

@@ -1,5 +1,5 @@
 // Pratonton sijil dengan kotak NAMA dan NO. IC yang boleh diseret dan diubah saiz.
-import { pageSize } from './layout.js?v=20261202d';
+import { pageSize } from './layout.js?v=20261202e';
 
 const MIN_W = 0.03;
 const MIN_H = 0.02;
@@ -29,9 +29,8 @@ export function initEditor(container, template, onChange, sampleRow) {
   const stage = el('div', 'stage');
   const img = el('img', 'stage-img');
   img.alt = '';
-  const empty = el('div', 'stage-empty', 'Belum ada gambar sijil. Pilih fail di langkah 1. Kotak nama tetap boleh disusun.');
   const badge = el('div', 'stage-badge', 'Gambar panduan sahaja, tidak dicetak');
-  stage.append(img, empty, badge);
+  stage.append(img, badge);
 
   const boxes = {};
   for (const key of ['nama', 'ic']) {
@@ -137,11 +136,9 @@ export function initEditor(container, template, onChange, sampleRow) {
     if (tpl.image) {
       if (img.src !== tpl.image) img.src = tpl.image;
       img.hidden = false;
-      empty.hidden = true;
     } else {
       img.hidden = true;
       img.removeAttribute('src');
-      empty.hidden = false;
     }
     const row = sample || SAMPLE;
     const scale = (stage.clientWidth || 1) / page.width;
