@@ -6,9 +6,8 @@ Cetak sijil beramai-ramai dalam browser. Tak perlu login. Nama dan no. IC murid 
 
 1. **Gambar sijil:** pilih fail sijil (PNG, JPG atau PDF dari Canva), atau ambil gambar kertas sijil kosong guna telefon. Pilih saiz kertas (biasanya A4) dan orientasi.
 2. **Gaya teks:** seret kotak **NAMA** dan **NO. IC** ke tempat yang betul atas sijil, dan tarik bucu kotak untuk ubah saiz. Pilih font, saiz, warna, Tebal atau HURUF BESAR.
-3. **Senarai murid:** salin lajur Nama dan No. IC dari Excel atau APDM, kemudian tampal. Baris yang berwarna:
-   - **Kuning:** angka 0 di depan IC hilang dalam Excel, dan app dah tambah semula.
-   - **Merah:** IC rosak atau tak lengkap. Semak sebelum cetak.
+3. **Senarai murid:** salin lajur Nama dan No. IC dari Excel atau Google Sheet, kemudian tampal.
+   - **Merah:** No. IC tidak lengkap atau salah (contohnya Excel buang angka 0 di depan, atau tukar IC jadi `5.03121E+11`). App akan beri amaran. Betulkan dalam Excel/Sheet dahulu, kemudian tampal semula.
 4. **Jenis cetakan:**
    - **Sijil penuh:** gambar dan nama dicetak atas kertas kosong.
    - **Teks sahaja:** hanya nama dan IC dicetak, untuk kertas sijil yang dah siap bercetak.

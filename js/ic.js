@@ -2,7 +2,7 @@
 
 /**
  * @param {string|undefined|null} raw
- * @returns {{ ic: string, status: 'ok'|'dibaiki'|'salah'|'tiada' }}
+ * @returns {{ ic: string, status: 'ok'|'salah'|'tiada' }}
  */
 export function formatIC(raw) {
   const text = String(raw ?? '').trim();
@@ -13,6 +13,7 @@ export function formatIC(raw) {
   const digits = text.replace(/\D/g, '');
   const dash = (d) => `${d.slice(0, 6)}-${d.slice(6, 8)}-${d.slice(8)}`;
   if (digits.length === 12) return { ic: dash(digits), status: 'ok' };
-  if (digits.length === 11) return { ic: dash('0' + digits), status: 'dibaiki' };
+  // 11 digit biasanya bermaksud Excel buang angka 0 di depan. Tidak dibaiki sendiri:
+  // guru perlu semak dan betulkan sumbernya.
   return { ic: text, status: 'salah' };
 }

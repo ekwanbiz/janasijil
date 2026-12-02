@@ -83,7 +83,7 @@
 
     <section class="card">
       <div class="card-head"><span class="num">3</span><h2>Senarai murid</h2></div>
-      <label class="field">Tampal dari Excel atau APDM (Nama, No. IC)
+      <label class="field">Tampal senarai murid dari Excel atau Google Sheet (Nama, No. IC)
         <textarea id="listInput" rows="4" placeholder="Ahmad Danish bin Rosli	050312101234&#10;Nur Aisyah binti Kamal	060705141122"></textarea>
       </label>
       <div id="listSummary" class="pills"></div>
@@ -93,7 +93,8 @@
           <tbody id="listBody"></tbody>
         </table>
       </div>
-      <p class="hint">Kuning: angka 0 di depan IC ditambah semula. Merah: semak IC sebelum cetak.</p>
+      <div id="icAlert" class="alert" role="alert" hidden></div>
+      <p class="hint">No. IC bertanda merah tidak lengkap atau salah. Semak sebelum cetak.</p>
     </section>
 
     <section class="card">
@@ -131,6 +132,7 @@
 
     <section class="card">
       <div class="card-head"><span class="num">5</span><h2>Muat turun</h2></div>
+      <div id="icAlertDownload" class="alert" hidden></div>
       <button type="button" class="btn-primary" id="downloadBtn" disabled>
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
         <span id="downloadLabel">Tampal senarai murid dahulu</span>

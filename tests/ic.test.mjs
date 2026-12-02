@@ -13,8 +13,8 @@ test('already-dashed and spaced ICs normalise to the same value', () => {
   assert.deepEqual(formatIC(' 050312 10 1234 '), OK);
 });
 
-test('11 digits (Excel dropped the leading zero) are padded and flagged dibaiki', () => {
-  assert.deepEqual(formatIC('50312101234'), { ic: '050312-10-1234', status: 'dibaiki' });
+test('11 digits (Excel dropped the leading zero) are NOT fixed: salah, kept as typed', () => {
+  assert.deepEqual(formatIC('50312101234'), { ic: '50312101234', status: 'salah' });
 });
 
 test('scientific notation from Excel is salah and kept as typed', () => {

@@ -20,7 +20,7 @@ function splitCells(line) {
 
 /**
  * @param {string} text
- * @returns {Array<{ bil: number, nama: string, ic: string, status: 'ok'|'dibaiki'|'salah'|'tiada' }>}
+ * @returns {Array<{ bil: number, nama: string, ic: string, status: 'ok'|'salah'|'tiada' }>}
  */
 export function parseList(text) {
   const rows = [];

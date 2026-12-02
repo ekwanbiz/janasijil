@@ -40,3 +40,15 @@ test('index.html is in Malay and loads the vendored libraries', () => {
 test('style.css keeps the hidden attribute effective over display rules', () => {
   assert.match(read('style.css'), /\[hidden\]\s*\{\s*display:\s*none\s*!important;?\s*\}/);
 });
+
+test('page has a red IC alert and no yellow "dibaiki" wording', () => {
+  const html = read('index.html');
+  assert.match(html, /id="icAlert"/);
+  assert.match(html, /id="icAlertDownload"/);
+  assert.doesNotMatch(html + read('js/app.js'), /dibaiki|Kuning/);
+});
+
+test('list label does not mention APDM', () => {
+  assert.doesNotMatch(read('index.html'), /APDM/);
+  assert.match(read('index.html'), /Tampal senarai murid dari Excel atau Google Sheet \(Nama, No\. IC\)/);
+});

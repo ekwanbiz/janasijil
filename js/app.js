@@ -124,12 +124,11 @@ $('listInput').addEventListener('input', (e) => {
 });
 
 function renderList() {
-  const counts = { dibaiki: 0, salah: 0, tiada: 0 };
+  const counts = { salah: 0, tiada: 0 };
   for (const r of rows) if (r.status in counts) counts[r.status]++;
   const pills = [];
   if (rows.length) pills.push(['total', `${rows.length} murid`]);
-  if (counts.dibaiki) pills.push(['dibaiki', `${counts.dibaiki} dibaiki`]);
-  if (counts.salah) pills.push(['salah', `${counts.salah} salah`]);
+  if (counts.salah) pills.push(['salah', `${counts.salah} IC tidak lengkap`]);
   if (counts.tiada) pills.push(['tiada', `${counts.tiada} tiada IC`]);
   $('listSummary').replaceChildren(...pills.map(([cls, text]) => {
     const s = document.createElement('span');
@@ -148,11 +147,21 @@ function renderList() {
     const tag = document.createElement('span');
     tag.className = `ic-tag ic-${r.status}`;
     tag.textContent = r.status === 'tiada' ? 'tiada' : r.ic;
-    if (r.status === 'dibaiki') tag.title = 'Angka 0 di depan ditambah semula';
-    if (r.status === 'salah') tag.title = 'IC tidak lengkap atau rosak dari Excel. Semak semula.';
+    if (r.status === 'salah') tag.title = 'No. IC tidak lengkap atau salah. Semak semula.';
     icCell.append(tag);
+    if (r.status === 'salah') tr.className = 'row-salah';
     return tr;
   }));
+
+  const bad = rows.filter((r) => r.status === 'salah');
+  const msg = bad.length
+    ? `${bad.length} murid ada No. IC yang tidak lengkap (Bil ${bad.map((r) => r.bil).join(', ')}). `
+      + 'Sila semak dan betulkan dalam Excel atau Google Sheet, kemudian tampal semula.'
+    : '';
+  for (const id of ['icAlert', 'icAlertDownload']) {
+    $(id).textContent = msg;
+    $(id).hidden = !bad.length;
+  }
 }
 
 // ---------- langkah 4: jenis cetakan ----------
