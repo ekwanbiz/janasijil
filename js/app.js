@@ -1,6 +1,6 @@
 // Sambungkan semua bahagian skrin.
 import { parseList } from './parseList.js';
-import { loadTemplate, saveTemplate, exportTemplate, importTemplate } from './template.js';
+import { loadTemplate, saveTemplate } from './template.js';
 import { FONTS, loadFontBytes } from './fonts.js';
 import { buildPdf } from './pdfBuilder.js';
 import { loadTemplateFile } from './templateImage.js';
@@ -25,7 +25,7 @@ function persist() {
   const ok = saveTemplate(localStorage, template);
   $('saveError').hidden = ok;
   $('saveState').classList.toggle('bad', !ok);
-  $('saveStateText').textContent = ok ? 'Templat disimpan automatik' : 'Templat belum disimpan';
+  $('saveStateText').textContent = ok ? 'Susunan sijil disimpan automatik' : 'Susunan sijil belum disimpan';
 }
 
 function update(fn) {
@@ -279,34 +279,6 @@ function renderPreviewInfo() {
     return s;
   }));
 }
-
-// ---------- eksport / import ----------
-$('exportBtn').addEventListener('click', () => {
-  const url = URL.createObjectURL(new Blob([exportTemplate(template)], { type: 'application/json' }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'templat-sijil.json';
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 60000);
-});
-$('importBtn').addEventListener('click', () => $('importInput').click());
-$('importInput').addEventListener('change', async (e) => {
-  const f = e.target.files[0];
-  e.target.value = '';
-  if (!f) return;
-  try {
-    template = importTemplate(await f.text());
-    localStorage.setItem('sijil-bulk-print:filename', 'Dari templat diimport');
-    editor.setTemplate(template);
-    persist();
-    renderAll();
-    setStatus('Templat berjaya diimport.');
-  } catch (err) {
-    setStatus(err.message || 'Fail templat tidak sah', true);
-  }
-});
 
 function renderAll() {
   editor.setTemplate(template);

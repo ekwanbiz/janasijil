@@ -52,3 +52,9 @@ test('list label does not mention APDM', () => {
   assert.doesNotMatch(read('index.html'), /APDM/);
   assert.match(read('index.html'), /Tampal senarai murid dari Excel atau Google Sheet \(Nama, No\. IC\)/);
 });
+
+test('no import/export template buttons on the page', () => {
+  const html = read('index.html');
+  assert.doesNotMatch(html, /importBtn|exportBtn|importInput|Import templat|Eksport templat/);
+  assert.doesNotMatch(read('js/app.js'), /importBtn|exportBtn|importInput/);
+});

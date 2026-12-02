@@ -22,13 +22,9 @@ Cetak sijil beramai-ramai dalam browser. Tak perlu login. Nama dan no. IC murid 
 3. Kalau nama tak tepat, anjak guna butang anak panah (1 mm setiap tekan) dan cetak ujian semula.
 4. Bila dah tepat, baru cetak semua.
 
-## Kongsi templat dengan guru lain
+## Susunan sijil disimpan sendiri
 
-Templat disimpan secara automatik dalam browser di komputer anda. Untuk kongsi dengan guru lain:
-- Tekan **Eksport templat**. Satu fail `templat-sijil.json` akan dimuat turun. Hantar fail tu kepada guru lain.
-- Guru lain buka app ni, tekan **Import templat**, dan pilih fail tersebut.
-
-Senarai nama murid tidak disimpan. Tampal semula senarai setiap kali buka app.
+Gambar sijil, kedudukan kotak dan gaya teks disimpan secara automatik dalam browser komputer yang digunakan. Senarai nama murid tidak disimpan, jadi tampal semula senarai setiap kali buka app.
 
 ## Untuk pembangun
 
