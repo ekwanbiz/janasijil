@@ -16,10 +16,9 @@ test('front page has a start button to the app', () => {
   assert.match(read('index.html'), /<a [^>]*href="app\.html"[^>]*>[^<]*Mula/);
 });
 
-test('front page has a short 5-step guide and the print tip', () => {
+test('front page has no guide section and no Percuma label', () => {
   const html = read('index.html');
-  assert.equal((html.match(/class="guide-step"/g) || []).length, 5);
-  assert.match(html, /Cetak pada saiz sebenar \/ 100%, jangan 'Fit to page'/);
+  assert.doesNotMatch(html, /Panduan ringkas|guide-step|Percuma/);
 });
 
 test('front page has the same CSP and no scripts', () => {

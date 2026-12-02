@@ -31,9 +31,9 @@ test('app.html carries a CSP that blocks other origins', () => {
 test('app.html is in Malay and loads the vendored libraries', () => {
   const html = read('app.html');
   assert.match(html, /<html lang="ms">/);
-  assert.match(html, /src="vendor\/pdf-lib\.min\.js"/);
-  assert.match(html, /src="vendor\/fontkit\.umd\.min\.js"/);
-  assert.match(html, /<script type="module" src="js\/app\.js">/);
+  assert.match(html, /src="vendor\/pdf-lib\.min\.js\?v=[\w.-]+"/);
+  assert.match(html, /src="vendor\/fontkit\.umd\.min\.js\?v=[\w.-]+"/);
+  assert.match(html, /<script type="module" src="js\/app\.js\?v=[\w.-]+">/);
   assert.match(html, /Cetak pada saiz sebenar \/ 100%, jangan 'Fit to page'/);
 });
 
