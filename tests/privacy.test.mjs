@@ -1,0 +1,42 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+
+const root = new URL('../', import.meta.url);
+const read = (p) => readFileSync(new URL(p, root), 'utf8');
+const appFiles = ['index.html', 'style.css', ...readdirSync(new URL('js/', root)).map((f) => `js/${f}`)];
+
+test('app source never points at an external host', () => {
+  for (const f of appFiles) {
+    assert.doesNotMatch(read(f), /https?:\/\//, `${f} mentions an external URL`);
+  }
+});
+
+test('index.html carries a CSP that blocks other origins', () => {
+  const html = read('index.html');
+  const m = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/);
+  assert.ok(m, 'CSP meta missing');
+  const csp = m[1];
+  for (const part of [
+    "default-src 'self'",
+    "img-src 'self' data: blob:",
+    "script-src 'self' 'wasm-unsafe-eval'",
+    "worker-src 'self' blob:",
+    "connect-src 'self'",
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self'",
+  ]) assert.ok(csp.includes(part), `CSP missing: ${part}`);
+});
+
+test('index.html is in Malay and loads the vendored libraries', () => {
+  const html = read('index.html');
+  assert.match(html, /<html lang="ms">/);
+  assert.match(html, /src="vendor\/pdf-lib\.min\.js"/);
+  assert.match(html, /src="vendor\/fontkit\.umd\.min\.js"/);
+  assert.match(html, /<script type="module" src="js\/app\.js">/);
+  assert.match(html, /Cetak pada saiz sebenar \/ 100%, jangan 'Fit to page'/);
+});
+
+test('style.css keeps the hidden attribute effective over display rules', () => {
+  assert.match(read('style.css'), /\[hidden\]\s*\{\s*display:\s*none\s*!important;?\s*\}/);
+});

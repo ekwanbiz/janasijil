@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'">
+<title>Sijil Bulk Print</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="vendor/fontkit.umd.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><circle cx="12" cy="17" r="3"/><path d="M10.5 19.5 9 22l3-1 3 1-1.5-2.5"/><path d="M7 8h10M8 11h8"/></svg>
+      </div>
+      <div>
+        <h1>Sijil Bulk Print</h1>
+        <p>Cetak sijil beramai-ramai. Data murid kekal dalam komputer anda.</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="saveState" class="save-state">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+        <span id="saveStateText">Templat disimpan automatik</span>
+      </span>
+      <button type="button" class="btn" id="importBtn">Import templat</button>
+      <input type="file" id="importInput" accept=".json,application/json" hidden>
+      <button type="button" class="btn" id="exportBtn">Eksport templat</button>
+    </div>
+  </div>
+  <p id="saveError" class="save-error" hidden>Templat terlalu besar untuk disimpan dalam browser. Guna "Eksport templat" untuk simpan.</p>
+</header>
+
+<main class="layout">
+  <div class="steps">
+
+    <section class="card">
+      <div class="card-head"><span class="num">1</span><h2>Gambar sijil</h2></div>
+      <div class="file-row" id="dropZone">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <div class="file-info">
+          <div id="fileName" class="file-name">Belum ada gambar</div>
+          <div class="hint">PNG, JPG, PDF atau gambar dari telefon. Boleh seret fail ke sini.</div>
+        </div>
+        <label class="btn btn-sm" for="fileInput" id="fileBtnLabel">Pilih fail</label>
+        <input type="file" id="fileInput" accept="image/png,image/jpeg,application/pdf,.pdf,.png,.jpg,.jpeg" class="visually-hidden">
+      </div>
+      <p id="fileError" class="error" hidden></p>
+      <div class="grid-2">
+        <label class="field">Saiz kertas
+          <select id="paperSelect"><option value="A4">A4</option><option value="A5">A5</option><option value="Letter">Letter</option></select>
+        </label>
+        <div class="field">Orientasi
+          <div class="segmented" role="group" aria-label="Orientasi">
+            <button type="button" data-orient="landscape">Melintang</button>
+            <button type="button" data-orient="portrait">Menegak</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><span class="num">2</span><h2>Gaya teks</h2></div>
+      <div class="tabs" role="group" aria-label="Pilih teks">
+        <button type="button" data-field="nama">NAMA</button>
+        <button type="button" data-field="ic">NO. IC</button>
+      </div>
+      <label class="field">Font<select id="fontSelect"></select></label>
+      <div class="style-row">
+        <label class="field field-size">Saiz<input type="number" id="sizeInput" min="6" max="120" step="1"></label>
+        <label class="field">Warna<input type="color" id="colorInput" class="color-input"></label>
+        <button type="button" class="chip" id="boldBtn" aria-pressed="false">Tebal</button>
+        <button type="button" class="chip" id="upperBtn" aria-pressed="false">HURUF BESAR</button>
+      </div>
+      <p class="hint">Seret kotak dalam pratonton untuk ubah kedudukan. Tarik bucu untuk ubah saiz.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><span class="num">3</span><h2>Senarai murid</h2></div>
+      <label class="field">Tampal dari Excel atau APDM (Nama, No. IC)
+        <textarea id="listInput" rows="4" placeholder="Ahmad Danish bin Rosli	050312101234&#10;Nur Aisyah binti Kamal	060705141122"></textarea>
+      </label>
+      <div id="listSummary" class="pills"></div>
+      <div class="table-wrap" id="tableWrap" hidden>
+        <table class="list-table">
+          <thead><tr><th scope="col">Bil</th><th scope="col">Nama</th><th scope="col">No. IC</th></tr></thead>
+          <tbody id="listBody"></tbody>
+        </table>
+      </div>
+      <p class="hint">Kuning: angka 0 di depan IC ditambah semula. Merah: semak IC sebelum cetak.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><span class="num">4</span><h2>Jenis cetakan</h2></div>
+      <div class="grid-2">
+        <button type="button" class="mode-card" data-mode="penuh"><strong>Sijil penuh</strong><span>Cetak gambar + nama atas kertas kosong</span></button>
+        <button type="button" class="mode-card" data-mode="teks"><strong>Teks sahaja</strong><span>Cetak nama atas kertas sijil yang dah siap</span></button>
+      </div>
+      <div id="teksPanel" class="teks-panel" hidden>
+        <ol>
+          <li>Tekan <b>Cetak halaman ujian</b> dan cetak atas kertas A4 biasa.</li>
+          <li>Tindihkan kertas sijil di atasnya dan suluh ke tingkap.</li>
+          <li>Kalau tak tepat, anjak teks guna anak panah, kemudian cetak ujian semula.</li>
+        </ol>
+        <div class="nudge-row">
+          <div class="nudge-pad">
+            <span></span>
+            <button type="button" class="nudge" data-dx="0" data-dy="-1" aria-label="Anjak ke atas 1 mm"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+            <span></span>
+            <button type="button" class="nudge" data-dx="-1" data-dy="0" aria-label="Anjak ke kiri 1 mm"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+            <span class="nudge-label">1 mm</span>
+            <button type="button" class="nudge" data-dx="1" data-dy="0" aria-label="Anjak ke kanan 1 mm"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+            <span></span>
+            <button type="button" class="nudge" data-dx="0" data-dy="1" aria-label="Anjak ke bawah 1 mm"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
+            <span></span>
+          </div>
+          <div class="nudge-values">
+            <label class="field">Kiri (−) / Kanan (+), mm<input type="number" id="offsetX" step="0.5"></label>
+            <label class="field">Atas (−) / Bawah (+), mm<input type="number" id="offsetY" step="0.5"></label>
+            <button type="button" class="btn btn-outline" id="testBtn">Cetak halaman ujian</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><span class="num">5</span><h2>Muat turun</h2></div>
+      <button type="button" class="btn-primary" id="downloadBtn" disabled>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        <span id="downloadLabel">Tampal senarai murid dahulu</span>
+      </button>
+      <div class="print-note">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>
+        <span>Cetak pada saiz sebenar / 100%, jangan 'Fit to page'</span>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <ul id="warnings" class="warnings" hidden></ul>
+    </section>
+  </div>
+
+  <section class="preview card">
+    <div class="preview-head">
+      <div>
+        <h2>Pratonton</h2>
+        <p class="hint">Seret kotak untuk ubah kedudukan. Tarik bucu untuk ubah saiz.</p>
+      </div>
+      <div class="pager">
+        <button type="button" class="icon-btn" id="prevBtn" aria-label="Sijil sebelum"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <span id="pagerText">–</span>
+        <button type="button" class="icon-btn" id="nextBtn" aria-label="Sijil seterusnya"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+    </div>
+    <div class="stage-wrap"><div id="stage"></div></div>
+    <div class="pills" id="previewInfo"></div>
+  </section>
+</main>
+
+</body>
+</html>
