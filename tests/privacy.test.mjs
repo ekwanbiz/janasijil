@@ -65,3 +65,8 @@ test('app is named JANA SIJIL', () => {
   assert.match(html, /<h1>JANA SIJIL<\/h1>/);
   assert.doesNotMatch(html, /Sijil Bulk Print/);
 });
+
+test('step 1 has a Buang button to remove the certificate image', () => {
+  assert.match(read('index.html'), /<button type="button" class="btn btn-sm btn-danger" id="removeImageBtn" hidden>Buang<\/button>/);
+  assert.match(read('js/app.js'), /removeImageBtn/);
+});

@@ -45,7 +45,10 @@
           <div id="fileName" class="file-name">Belum ada gambar</div>
           <div class="hint">PNG, JPG, PDF atau gambar dari telefon. Boleh seret fail ke sini.</div>
         </div>
-        <label class="btn btn-sm" for="fileInput" id="fileBtnLabel">Pilih fail</label>
+        <div class="file-actions">
+          <label class="btn btn-sm" for="fileInput" id="fileBtnLabel">Pilih fail</label>
+          <button type="button" class="btn btn-sm btn-danger" id="removeImageBtn" hidden>Buang</button>
+        </div>
         <input type="file" id="fileInput" accept="image/png,image/jpeg,application/pdf,.pdf,.png,.jpg,.jpeg" class="visually-hidden">
       </div>
       <p id="fileError" class="error" hidden></p>

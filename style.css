@@ -36,6 +36,9 @@ h1, h2 { margin: 0; }
 .btn { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line-2); background: #fff; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
 .btn:hover { background: var(--soft); }
 .btn-sm { padding: 0 14px; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.btn-danger { color: #991B1B; border-color: #FCA5A5; }
+.btn-danger:hover { background: #FEF2F2; }
+.file-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 .btn-outline { border-color: var(--teal); color: var(--teal); font-weight: 700; font-size: 13px; }
 .btn-primary { min-height: 52px; border: 0; border-radius: 12px; background: var(--teal); color: #fff; font-size: 16px; font-weight: 700; display: flex; gap: 10px; align-items: center; justify-content: center; width: 100%; }
 .btn-primary:hover:not(:disabled) { background: var(--teal-dark); }

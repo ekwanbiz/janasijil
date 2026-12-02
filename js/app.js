@@ -67,6 +67,11 @@ drop.addEventListener('drop', (e) => {
   const f = e.dataTransfer.files[0];
   if (f) useFile(f);
 });
+$('removeImageBtn').addEventListener('click', () => {
+  localStorage.removeItem('sijil-bulk-print:filename');
+  $('fileError').hidden = true;
+  update((t) => { t.image = null; });
+});
 $('paperSelect').addEventListener('change', (e) => update((t) => { t.paper = e.target.value; }));
 document.querySelectorAll('[data-orient]').forEach((b) =>
   b.addEventListener('click', () => update((t) => { t.orientation = b.dataset.orient; })));
@@ -76,6 +81,7 @@ function renderFile() {
   $('dropZone').classList.toggle('has-file', has);
   $('fileName').textContent = has ? (localStorage.getItem('sijil-bulk-print:filename') || 'Gambar sijil') : 'Belum ada gambar';
   $('fileBtnLabel').textContent = has ? 'Tukar' : 'Pilih fail';
+  $('removeImageBtn').hidden = !has;
   $('paperSelect').value = template.paper;
   document.querySelectorAll('[data-orient]').forEach((b) =>
     b.setAttribute('aria-pressed', String(b.dataset.orient === template.orientation)));
