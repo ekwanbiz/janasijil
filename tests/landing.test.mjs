@@ -1,0 +1,33 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
+
+test('front page shows the JANA SIJIL logo and name', () => {
+  const html = read('index.html');
+  assert.match(html, /<html lang="ms">/);
+  assert.match(html, /<title>JANA SIJIL<\/title>/);
+  assert.match(html, /<h1[^>]*>JANA SIJIL<\/h1>/);
+  assert.match(html, /class="hero-logo"/);
+});
+
+test('front page has a start button to the app', () => {
+  assert.match(read('index.html'), /<a [^>]*href="app\.html"[^>]*>[^<]*Mula/);
+});
+
+test('front page has a short 5-step guide and the print tip', () => {
+  const html = read('index.html');
+  assert.equal((html.match(/class="guide-step"/g) || []).length, 5);
+  assert.match(html, /Cetak pada saiz sebenar \/ 100%, jangan 'Fit to page'/);
+});
+
+test('front page has the same CSP and no scripts', () => {
+  const html = read('index.html');
+  assert.match(html, /<meta http-equiv="Content-Security-Policy" content="default-src 'self';/);
+  assert.doesNotMatch(html, /<script/);
+});
+
+test('app header links back to the front page', () => {
+  assert.match(read('app.html'), /<a class="brand" href="index\.html"/);
+});

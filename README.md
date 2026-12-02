@@ -31,4 +31,4 @@ Gambar sijil, kedudukan kotak dan gaya teks disimpan secara automatik dalam brow
 - Fail statik sahaja (HTML/CSS/JS), tiada langkah build. Boleh dihoskan di GitHub Pages.
 - Ujian: `npm install`, kemudian `npm test`.
 - Pustaka dan font disertakan dalam `vendor/` dan `fonts/` (lesen OFL ada dalam folder `fonts/`).
-- Untuk cuba secara lokal: `python3 -m http.server 8080` dan buka `http://localhost:8080`. App tak berfungsi kalau fail dibuka terus (`file://`).
+- Untuk cuba secara lokal: `python3 -m http.server 8080` dan buka `http://localhost:8080` (muka depan) atau `app.html` (app). App tak berfungsi kalau fail dibuka terus (`file://`).

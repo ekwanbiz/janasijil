@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
-const appFiles = ['index.html', 'style.css', ...readdirSync(new URL('js/', root)).map((f) => `js/${f}`)];
+const appFiles = ['index.html', 'app.html', 'style.css', ...readdirSync(new URL('js/', root)).map((f) => `js/${f}`)];
 
 test('app source never points at an external host', () => {
   for (const f of appFiles) {
@@ -12,8 +12,8 @@ test('app source never points at an external host', () => {
   }
 });
 
-test('index.html carries a CSP that blocks other origins', () => {
-  const html = read('index.html');
+test('app.html carries a CSP that blocks other origins', () => {
+  const html = read('app.html');
   const m = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/);
   assert.ok(m, 'CSP meta missing');
   const csp = m[1];
@@ -28,8 +28,8 @@ test('index.html carries a CSP that blocks other origins', () => {
   ]) assert.ok(csp.includes(part), `CSP missing: ${part}`);
 });
 
-test('index.html is in Malay and loads the vendored libraries', () => {
-  const html = read('index.html');
+test('app.html is in Malay and loads the vendored libraries', () => {
+  const html = read('app.html');
   assert.match(html, /<html lang="ms">/);
   assert.match(html, /src="vendor\/pdf-lib\.min\.js"/);
   assert.match(html, /src="vendor\/fontkit\.umd\.min\.js"/);
@@ -42,31 +42,31 @@ test('style.css keeps the hidden attribute effective over display rules', () => 
 });
 
 test('page has a red IC alert and no yellow "dibaiki" wording', () => {
-  const html = read('index.html');
+  const html = read('app.html');
   assert.match(html, /id="icAlert"/);
   assert.match(html, /id="icAlertDownload"/);
   assert.doesNotMatch(html + read('js/app.js'), /dibaiki|Kuning/);
 });
 
 test('list label does not mention APDM', () => {
-  assert.doesNotMatch(read('index.html'), /APDM/);
-  assert.match(read('index.html'), /Tampal senarai murid dari Excel atau Google Sheet \(Nama, No\. IC\)/);
+  assert.doesNotMatch(read('app.html'), /APDM/);
+  assert.match(read('app.html'), /Tampal senarai murid dari Excel atau Google Sheet \(Nama, No\. IC\)/);
 });
 
 test('no import/export template buttons on the page', () => {
-  const html = read('index.html');
+  const html = read('app.html');
   assert.doesNotMatch(html, /importBtn|exportBtn|importInput|Import templat|Eksport templat/);
   assert.doesNotMatch(read('js/app.js'), /importBtn|exportBtn|importInput/);
 });
 
 test('app is named JANA SIJIL', () => {
-  const html = read('index.html');
+  const html = read('app.html');
   assert.match(html, /<title>JANA SIJIL<\/title>/);
   assert.match(html, /<h1>JANA SIJIL<\/h1>/);
   assert.doesNotMatch(html, /Sijil Bulk Print/);
 });
 
 test('step 1 has a Buang button to remove the certificate image', () => {
-  assert.match(read('index.html'), /<button type="button" class="btn btn-sm btn-danger" id="removeImageBtn" hidden>Buang<\/button>/);
+  assert.match(read('app.html'), /<button type="button" class="btn btn-sm btn-danger" id="removeImageBtn" hidden>Buang<\/button>/);
   assert.match(read('js/app.js'), /removeImageBtn/);
 });
