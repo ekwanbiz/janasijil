@@ -1,4 +1,4 @@
-# Sijil Bulk Print
+# JANA SIJIL
 
 Cetak sijil beramai-ramai dalam browser. Tak perlu login. Nama dan no. IC murid **tidak dihantar ke mana-mana server** dan kekal dalam komputer anda.
 
