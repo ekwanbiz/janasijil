@@ -30,3 +30,10 @@ test('front page has the same CSP and no scripts', () => {
 test('app header links back to the front page', () => {
   assert.match(read('app.html'), /<a class="brand" href="index\.html"/);
 });
+
+test('front card has a certificate-style frame with four corner ornaments', () => {
+  const html = read('index.html');
+  assert.match(html, /<section class="hero cert-frame">/);
+  assert.equal((html.match(/class="corner corner-(tl|tr|bl|br)"/g) || []).length, 4);
+  assert.match(read('style.css'), /\.cert-frame\s*\{/);
+});

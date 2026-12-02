@@ -1,10 +1,10 @@
 // Sambungkan semua bahagian skrin.
-import { parseList } from './parseList.js?v=20261202b';
-import { loadTemplate, saveTemplate } from './template.js?v=20261202b';
-import { FONTS, loadFontBytes } from './fonts.js?v=20261202b';
-import { buildPdf } from './pdfBuilder.js?v=20261202b';
-import { loadTemplateFile } from './templateImage.js?v=20261202b';
-import { initEditor } from './editor.js?v=20261202b';
+import { parseList } from './parseList.js?v=20261202c';
+import { loadTemplate, saveTemplate } from './template.js?v=20261202c';
+import { FONTS, loadFontBytes } from './fonts.js?v=20261202c';
+import { buildPdf } from './pdfBuilder.js?v=20261202c';
+import { loadTemplateFile } from './templateImage.js?v=20261202c';
+import { initEditor } from './editor.js?v=20261202c';
 
 const $ = (id) => document.getElementById(id);
 const MODE_KEY = 'sijil-bulk-print:mode';

@@ -169,3 +169,27 @@ h1, h2 { margin: 0; }
   .hero { padding: 32px 20px; }
   .hero-title { font-size: 34px; }
 }
+
+/* Bingkai gaya sijil (muka depan) */
+.cert-frame { position: relative; background: #FFFDF7; border: 0; border-radius: 6px; padding: 80px 64px 84px; box-shadow: 0 0 0 1px #E7DCC0, 0 14px 36px rgba(31,42,40,0.10); }
+.cert-frame::before { content: ''; position: absolute; inset: 14px; border: 5px double #B08D3C; pointer-events: none; }
+.cert-frame::after { content: ''; position: absolute; inset: 26px; border: 1px solid #DCC9A0; pointer-events: none; }
+.cert-frame > * { position: relative; z-index: 1; }
+.cert-frame .corner { position: absolute; z-index: 2; width: 56px; height: 56px; line-height: 0; }
+.corner-tl { left: 30px; top: 30px; }
+.corner-tr { right: 30px; top: 30px; transform: scaleX(-1); }
+.corner-bl { left: 30px; bottom: 30px; transform: scaleY(-1); }
+.corner-br { right: 30px; bottom: 30px; transform: scale(-1, -1); }
+.cert-frame .hero-title::after { content: ''; display: block; width: 120px; height: 2px; margin: 14px auto 0; background: linear-gradient(90deg, transparent, #B08D3C, transparent); }
+@media (max-width: 640px) {
+  .cert-frame { padding: 68px 34px 68px; }
+  .cert-frame .hero-points li { font-size: 12px; }
+  .cert-frame::before { inset: 8px; }
+  .cert-frame::after { inset: 18px; }
+  .cert-frame .corner { width: 40px; height: 40px; }
+  .cert-frame .corner svg { width: 40px; height: 40px; }
+  .corner-tl, .corner-bl { left: 20px; }
+  .corner-tr, .corner-br { right: 20px; }
+  .corner-tl, .corner-tr { top: 20px; }
+  .corner-bl, .corner-br { bottom: 20px; }
+}

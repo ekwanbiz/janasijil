@@ -1,5 +1,5 @@
 // Pratonton sijil dengan kotak NAMA dan NO. IC yang boleh diseret dan diubah saiz.
-import { pageSize } from './layout.js?v=20261202b';
+import { pageSize } from './layout.js?v=20261202c';
 
 const MIN_W = 0.03;
 const MIN_H = 0.02;
