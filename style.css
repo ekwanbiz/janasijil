@@ -64,10 +64,10 @@ h1, h2 { margin: 0; }
 .color-input { width: 64px; height: 44px; border: 1px solid var(--line-2); border-radius: 10px; padding: 4px; background: #fff; }
 
 /* Langkah 1 */
-.file-row { display: flex; gap: 12px; align-items: center; padding: 12px; border: 1px dashed var(--line-2); border-radius: 10px; }
+.file-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px; border: 1px dashed var(--line-2); border-radius: 10px; }
 .file-row.has-file { border-style: solid; border-color: var(--teal-line); background: var(--teal-soft); }
 .file-row.dragover { border-color: var(--teal); background: var(--teal-soft); }
-.file-info { flex: 1; min-width: 0; }
+.file-info { flex: 1 1 220px; min-width: 0; }
 .file-name { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .segmented { display: flex; border: 1px solid var(--line-2); border-radius: 10px; overflow: hidden; }
 .segmented button { flex: 1; min-height: 42px; border: 0; background: #fff; font-size: 13px; font-weight: 600; color: var(--ink-2); }

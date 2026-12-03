@@ -19,3 +19,20 @@ test('result is whole pixels', () => {
   assert.ok(Number.isInteger(r.width) && Number.isInteger(r.height));
   assert.equal(r.width, 3508);
 });
+
+import { fileKind, loadTemplateFile, WORD_MESSAGE } from '../js/templateImage.js';
+
+test('fileKind recognises images, PDF and Word files', () => {
+  assert.equal(fileKind('sijil.png', 'image/png'), 'image');
+  assert.equal(fileKind('SIJIL.JPG', ''), 'image');
+  assert.equal(fileKind('sijil.pdf', 'application/pdf'), 'pdf');
+  assert.equal(fileKind('sijil.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'), 'word');
+  assert.equal(fileKind('Sijil Lama.DOC', 'application/msword'), 'word');
+  assert.equal(fileKind('nota.txt', 'text/plain'), null);
+});
+
+test('a Word file is refused with save-as-PDF instructions', async () => {
+  await assert.rejects(loadTemplateFile({ name: 'sijil.docx', type: '' }), { message: WORD_MESSAGE });
+  assert.match(WORD_MESSAGE, /^Fail Word perlu disimpan sebagai PDF dahulu\./);
+  assert.match(WORD_MESSAGE, /File → Save As/);
+});

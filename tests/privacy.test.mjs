@@ -75,3 +75,11 @@ test('empty preview has no "Belum ada gambar sijil" message', () => {
   assert.doesNotMatch(read('js/editor.js'), /Belum ada gambar sijil/);
   assert.doesNotMatch(read('js/editor.js'), /stage-empty/);
 });
+
+test('upload button says it takes pictures or PDF, and Word can be picked', () => {
+  const html = read('app.html');
+  assert.match(html, /id="fileBtnLabel">Pilih fail \(Gambar atau PDF\)</);
+  assert.match(html, /accept="[^"]*\.docx[^"]*"/);
+  assert.match(html, /Fail Word perlu disimpan sebagai PDF dahulu/);
+  assert.match(read('js/app.js'), /'Pilih fail \(Gambar atau PDF\)'/);
+});

@@ -1,10 +1,10 @@
 // Sambungkan semua bahagian skrin.
-import { parseList } from './parseList.js?v=20261202e';
-import { loadTemplate, saveTemplate } from './template.js?v=20261202e';
-import { FONTS, loadFontBytes } from './fonts.js?v=20261202e';
-import { buildPdf } from './pdfBuilder.js?v=20261202e';
-import { loadTemplateFile } from './templateImage.js?v=20261202e';
-import { initEditor } from './editor.js?v=20261202e';
+import { parseList } from './parseList.js?v=20261203a';
+import { loadTemplate, saveTemplate } from './template.js?v=20261203a';
+import { FONTS, loadFontBytes } from './fonts.js?v=20261203a';
+import { buildPdf } from './pdfBuilder.js?v=20261203a';
+import { loadTemplateFile } from './templateImage.js?v=20261203a';
+import { initEditor } from './editor.js?v=20261203a';
 
 const $ = (id) => document.getElementById(id);
 const MODE_KEY = 'sijil-bulk-print:mode';
@@ -80,7 +80,7 @@ function renderFile() {
   const has = !!template.image;
   $('dropZone').classList.toggle('has-file', has);
   $('fileName').textContent = has ? (localStorage.getItem('sijil-bulk-print:filename') || 'Gambar sijil') : 'Belum ada gambar';
-  $('fileBtnLabel').textContent = has ? 'Tukar' : 'Pilih fail';
+  $('fileBtnLabel').textContent = has ? 'Tukar' : 'Pilih fail (Gambar atau PDF)';
   $('removeImageBtn').hidden = !has;
   $('paperSelect').value = template.paper;
   document.querySelectorAll('[data-orient]').forEach((b) =>

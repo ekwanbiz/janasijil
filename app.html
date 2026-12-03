@@ -8,10 +8,10 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=20261202e">
-<script src="vendor/pdf-lib.min.js?v=20261202e"></script>
-<script src="vendor/fontkit.umd.min.js?v=20261202e"></script>
-<script type="module" src="js/app.js?v=20261202e"></script>
+<link rel="stylesheet" href="style.css?v=20261203a">
+<script src="vendor/pdf-lib.min.js?v=20261203a"></script>
+<script src="vendor/fontkit.umd.min.js?v=20261203a"></script>
+<script type="module" src="js/app.js?v=20261203a"></script>
 </head>
 <body>
 
@@ -45,13 +45,13 @@
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
         <div class="file-info">
           <div id="fileName" class="file-name">Belum ada gambar</div>
-          <div class="hint">PNG, JPG, PDF atau gambar dari telefon. Boleh seret fail ke sini.</div>
+          <div class="hint">Gambar (PNG, JPG) atau PDF. Fail Word perlu disimpan sebagai PDF dahulu. Boleh seret fail ke sini.</div>
         </div>
         <div class="file-actions">
-          <label class="btn btn-sm" for="fileInput" id="fileBtnLabel">Pilih fail</label>
+          <label class="btn btn-sm" for="fileInput" id="fileBtnLabel">Pilih fail (Gambar atau PDF)</label>
           <button type="button" class="btn btn-sm btn-danger" id="removeImageBtn" hidden>Buang</button>
         </div>
-        <input type="file" id="fileInput" accept="image/png,image/jpeg,application/pdf,.pdf,.png,.jpg,.jpeg" class="visually-hidden">
+        <input type="file" id="fileInput" accept="image/png,image/jpeg,application/pdf,.pdf,.png,.jpg,.jpeg,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="visually-hidden">
       </div>
       <p id="fileError" class="error" hidden></p>
       <div class="grid-2">

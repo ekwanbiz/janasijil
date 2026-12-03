@@ -9,10 +9,14 @@ export function targetSize(w, h, maxLong = MAX_LONG) {
   return { width: Math.round(w * scale), height: Math.round(h * scale) };
 }
 
-function kindOf(file) {
-  const name = (file.name || '').toLowerCase();
-  if (file.type === 'application/pdf' || name.endsWith('.pdf')) return 'pdf';
-  if (/^image\/(png|jpeg)$/.test(file.type) || /\.(png|jpe?g)$/.test(name)) return 'image';
+export const WORD_MESSAGE = 'Fail Word perlu disimpan sebagai PDF dahulu. Dalam Word: File → Save As → pilih PDF. Kemudian upload fail PDF tu di sini.';
+
+/** @returns {'image'|'pdf'|'word'|null} */
+export function fileKind(name = '', type = '') {
+  const n = name.toLowerCase();
+  if (type === 'application/pdf' || n.endsWith('.pdf')) return 'pdf';
+  if (/^image\/(png|jpeg)$/.test(type) || /\.(png|jpe?g)$/.test(n)) return 'image';
+  if (/msword|wordprocessingml/.test(type) || /\.docx?$/.test(n)) return 'word';
   return null;
 }
 
@@ -50,7 +54,8 @@ async function renderPdfFirstPage(file) {
 
 /** @returns {Promise<{ dataUrl: string, width: number, height: number }>} */
 export async function loadTemplateFile(file) {
-  const kind = kindOf(file);
+  const kind = fileKind(file.name, file.type);
+  if (kind === 'word') throw new Error(WORD_MESSAGE);
   if (kind === 'pdf') return renderPdfFirstPage(file);
   if (kind === 'image') {
     const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
