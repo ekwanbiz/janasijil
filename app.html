@@ -39,58 +39,57 @@
 <main class="layout">
   <div class="steps">
 
-    <section class="card">
+    <section class="card" id="step1">
       <div class="card-head"><span class="num">1</span><h2>Reka bentuk sijil</h2></div>
-      <div class="segmented source-tabs" role="group" aria-label="Sumber reka bentuk sijil">
-        <button type="button" data-source="template">Pilih template</button>
-        <button type="button" data-source="upload">Upload sendiri</button>
-      </div>
-      <div id="templatePanel" class="panel">
-        <div class="design-grid" id="designGrid"></div>
-        <form id="designForm" class="design-form" hidden autocomplete="off">
-          <h3 class="form-title">Maklumat sijil</h3>
-          <label class="field">Tajuk sijil<input type="text" id="df-tajuk" data-key="tajuk" autocomplete="off"></label>
-          <label class="field">Nama sekolah<input type="text" id="df-sekolah" data-key="sekolah" autocomplete="off"></label>
-          <label class="field">Ayat pembuka<input type="text" id="df-ayat1" data-key="ayat1" autocomplete="off"></label>
-          <label class="field">Ayat sebelum nama program<input type="text" id="df-ayat2" data-key="ayat2" autocomplete="off"></label>
-          <label class="field">Nama program<input type="text" id="df-program" data-key="program" autocomplete="off"></label>
-          <label class="field">Tarikh / tempat<input type="text" id="df-tarikh" data-key="tarikh" autocomplete="off"></label>
-          <div class="grid-2">
-            <label class="field">Penandatangan 1: nama<input type="text" id="df-ttd1_nama" data-key="ttd1_nama" autocomplete="off"></label>
-            <label class="field">Jawatan<input type="text" id="df-ttd1_jawatan" data-key="ttd1_jawatan" autocomplete="off"></label>
-            <label class="field">Penandatangan 2: nama<input type="text" id="df-ttd2_nama" data-key="ttd2_nama" autocomplete="off"></label>
-            <label class="field">Jawatan<input type="text" id="df-ttd2_jawatan" data-key="ttd2_jawatan" autocomplete="off"></label>
-          </div>
-          <p class="hint">Kosongkan penandatangan 2 jika hanya seorang. Nama dan No. IC murid diisi di langkah 3.</p>
-          <p class="hint" id="designStatus" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-      <div id="uploadPanel" class="panel" hidden>
-        <div class="file-row" id="dropZone">
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          <div class="file-info">
-            <div id="fileName" class="file-name">Belum ada gambar</div>
-            <div class="hint">Gambar (PNG, JPG) atau PDF. Fail Word perlu disimpan sebagai PDF dahulu. Boleh seret fail ke sini.</div>
-          </div>
-          <div class="file-actions">
-            <label class="btn btn-sm" for="fileInput" id="fileBtnLabel">Pilih fail (Gambar atau PDF)</label>
-            <button type="button" class="btn btn-sm btn-danger" id="removeImageBtn" hidden>Buang</button>
-          </div>
-          <input type="file" id="fileInput" accept="image/png,image/jpeg,application/pdf,.pdf,.png,.jpg,.jpeg,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="visually-hidden">
-        </div>
-        <p id="fileError" class="error" hidden></p>
-      </div>
       <div class="grid-2">
-        <label class="field">Saiz kertas
-          <select id="paperSelect"><option value="A4">A4</option><option value="A5">A5</option><option value="Letter">Letter</option></select>
-        </label>
         <div class="field" id="orientField">Orientasi
           <div class="segmented" role="group" aria-label="Orientasi">
             <button type="button" data-orient="landscape">Melintang</button>
             <button type="button" data-orient="portrait">Menegak</button>
           </div>
         </div>
+        <label class="field">Saiz kertas
+          <select id="paperSelect"><option value="A4">A4</option><option value="A5">A5</option><option value="Letter">Letter</option></select>
+        </label>
       </div>
+      <div class="design-grid" id="designGrid">
+        <label class="design-option upload-tile" id="uploadTile" for="fileInput">
+          <span class="upload-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+          <span class="upload-title">Upload sijil sendiri</span>
+          <span class="upload-sub">Gambar atau PDF</span>
+        </label>
+      </div>
+      <input type="file" id="fileInput" accept="image/png,image/jpeg,application/pdf,.pdf,.png,.jpg,.jpeg,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="visually-hidden">
+      <p class="hint">Upload sendiri: gambar (PNG, JPG) atau PDF dari Canva, atau gambar kertas sijil kosong. Fail Word perlu disimpan sebagai PDF dahulu. Boleh seret fail ke sini.</p>
+      <div class="file-row has-file" id="dropZone" hidden>
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <div class="file-info">
+          <div id="fileName" class="file-name">Belum ada gambar</div>
+          <div class="hint">Sijil yang anda upload</div>
+        </div>
+        <div class="file-actions">
+          <label class="btn btn-sm" for="fileInput" id="fileBtnLabel">Tukar</label>
+          <button type="button" class="btn btn-sm btn-danger" id="removeImageBtn" hidden>Buang</button>
+        </div>
+      </div>
+      <p id="fileError" class="error" hidden></p>
+      <form id="designForm" class="design-form" hidden autocomplete="off">
+        <h3 class="form-title">Maklumat sijil</h3>
+        <label class="field">Tajuk sijil<input type="text" id="df-tajuk" data-key="tajuk" autocomplete="off"></label>
+        <label class="field">Nama sekolah<input type="text" id="df-sekolah" data-key="sekolah" autocomplete="off"></label>
+        <label class="field">Ayat pembuka<input type="text" id="df-ayat1" data-key="ayat1" autocomplete="off"></label>
+        <label class="field">Ayat sebelum nama program<input type="text" id="df-ayat2" data-key="ayat2" autocomplete="off"></label>
+        <label class="field">Nama program<input type="text" id="df-program" data-key="program" autocomplete="off"></label>
+        <label class="field">Tarikh / tempat<input type="text" id="df-tarikh" data-key="tarikh" autocomplete="off"></label>
+        <div class="grid-2">
+          <label class="field">Penandatangan 1: nama<input type="text" id="df-ttd1_nama" data-key="ttd1_nama" autocomplete="off"></label>
+          <label class="field">Jawatan<input type="text" id="df-ttd1_jawatan" data-key="ttd1_jawatan" autocomplete="off"></label>
+          <label class="field">Penandatangan 2: nama<input type="text" id="df-ttd2_nama" data-key="ttd2_nama" autocomplete="off"></label>
+          <label class="field">Jawatan<input type="text" id="df-ttd2_jawatan" data-key="ttd2_jawatan" autocomplete="off"></label>
+        </div>
+        <p class="hint">Kosongkan penandatangan 2 jika hanya seorang. Nama dan No. IC murid diisi di langkah 3.</p>
+        <p class="hint" id="designStatus" role="status" aria-live="polite"></p>
+      </form>
     </section>
 
     <section class="card">

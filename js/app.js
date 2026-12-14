@@ -40,9 +40,7 @@ function update(fn) {
 
 // ---------- langkah 1: gambar ----------
 async function useFile(file) {
-  setSource('upload');
   $('fileError').hidden = true;
-  $('fileName').textContent = 'Sedang membaca…';
   try {
     const img = await loadTemplateFile(file);
     renderToken++; // batalkan render template yang belum siap
@@ -65,12 +63,12 @@ $('fileInput').addEventListener('change', (e) => {
   if (f) useFile(f);
   e.target.value = '';
 });
-const drop = $('dropZone');
-drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('dragover'); });
-drop.addEventListener('dragleave', () => drop.classList.remove('dragover'));
+const drop = $('step1'); // fail boleh diseret ke mana-mana dalam langkah 1
+drop.addEventListener('dragover', (e) => { e.preventDefault(); $('uploadTile').classList.add('dragover'); });
+drop.addEventListener('dragleave', () => $('uploadTile').classList.remove('dragover'));
 drop.addEventListener('drop', (e) => {
   e.preventDefault();
-  drop.classList.remove('dragover');
+  $('uploadTile').classList.remove('dragover');
   const f = e.dataTransfer.files[0];
   if (f) useFile(f);
 });
@@ -82,34 +80,33 @@ $('removeImageBtn').addEventListener('click', () => {
 });
 $('paperSelect').addEventListener('change', (e) => update((t) => { t.paper = e.target.value; }));
 document.querySelectorAll('[data-orient]').forEach((b) =>
-  b.addEventListener('click', () => update((t) => { t.orientation = b.dataset.orient; })));
+  b.addEventListener('click', () => {
+    const d = currentDesign();
+    if (template.orientation === b.dataset.orient && template.image) return;
+    update((t) => {
+      t.orientation = b.dataset.orient;
+      if (d) pickDesign(t, d); // kotak NAMA/IC ikut susunan menegak/melintang template
+    });
+    renderThumbs();
+    if (d) refreshDesignImage(0);
+  }));
 
 function renderFile() {
   const has = !!template.image && !template.design;
-  $('dropZone').classList.toggle('has-file', has);
-  $('fileName').textContent = has ? (localStorage.getItem('sijil-bulk-print:filename') || 'Gambar sijil') : 'Belum ada gambar';
-  $('fileBtnLabel').textContent = has ? 'Tukar' : 'Pilih fail (Gambar atau PDF)';
+  $('dropZone').hidden = !has;
+  if (has) $('fileName').textContent = localStorage.getItem('sijil-bulk-print:filename') || 'Gambar sijil';
   $('removeImageBtn').hidden = !has;
+  $('uploadTile').setAttribute('aria-current', String(has));
   $('paperSelect').value = template.paper;
   document.querySelectorAll('[data-orient]').forEach((b) =>
     b.setAttribute('aria-pressed', String(b.dataset.orient === template.orientation)));
-  $('orientField').hidden = !!template.design; // template siap sentiasa melintang
 }
 
 // ---------- langkah 1: template siap ----------
-let source = template.design || !template.image ? 'template' : 'upload';
 let renderToken = 0;
 let renderTimer = null;
-let thumbsDone = false;
-
-function setSource(s) {
-  source = s;
-  document.querySelectorAll('[data-source]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.source === s)));
-  $('templatePanel').hidden = s !== 'template';
-  $('uploadPanel').hidden = s !== 'upload';
-  if (s === 'template') renderThumbs();
-}
-document.querySelectorAll('[data-source]').forEach((b) => b.addEventListener('click', () => setSource(b.dataset.source)));
+const thumbCache = new Map(); // "id:orientasi" -> gambar kecil
+let thumbRun = 0;
 
 for (const d of DESIGNS) {
   const b = document.createElement('button');
@@ -122,19 +119,27 @@ for (const d of DESIGNS) {
   span.textContent = d.label;
   b.append(img, span);
   b.addEventListener('click', () => chooseDesign(d));
-  $('designGrid').append(b);
+  $('designGrid').insertBefore(b, $('uploadTile'));
 }
 
 async function renderThumbs() {
-  if (thumbsDone) return;
-  thumbsDone = true;
+  const orient = template.orientation === 'portrait' ? 'portrait' : 'landscape';
+  $('designGrid').classList.toggle('portrait', orient === 'portrait');
+  const run = ++thumbRun;
   for (const d of DESIGNS) {
-    try {
-      const r = await renderDesign(d, {}, { width: 420 });
-      document.querySelector(`.design-option[data-design="${d.id}"] img`).src = r.dataUrl;
-    } catch (err) {
-      console.error(err);
+    const img = document.querySelector(`.design-option[data-design="${d.id}"] img`);
+    const key = `${d.id}:${orient}`;
+    if (!thumbCache.has(key)) {
+      img.removeAttribute('src');
+      try {
+        thumbCache.set(key, (await renderDesign(d, {}, { orientation: orient, width: orient === 'portrait' ? 300 : 420 })).dataUrl);
+      } catch (err) {
+        console.error(err);
+        continue;
+      }
     }
+    if (run !== thumbRun) return; // orientasi ditukar semasa menjana
+    img.src = thumbCache.get(key);
   }
 }
 
@@ -157,7 +162,7 @@ async function refreshDesignImage(delay = 400) {
     if (!d) return;
     $('designStatus').textContent = 'Menyediakan sijil…';
     try {
-      const r = await renderDesign(d, template.design.values);
+      const r = await renderDesign(d, template.design.values, { orientation: template.orientation });
       if (my !== renderToken || template.design?.id !== d.id) return; // ada perubahan lebih baru
       template.image = r.dataUrl;
       persist();
@@ -401,7 +406,7 @@ function renderAll() {
   renderDownload();
 }
 
-setSource(source);
+renderThumbs();
 renderAll();
 renderList();
 // Template dipilih tetapi gambarnya belum dijana (contohnya storan penuh): jana semula.

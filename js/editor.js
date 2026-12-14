@@ -131,6 +131,7 @@ export function initEditor(container, template, onChange, sampleRow) {
   function render() {
     const page = pageSize(tpl.paper, tpl.orientation);
     stage.style.aspectRatio = `${page.width} / ${page.height}`;
+    container.style.maxWidth = page.height > page.width ? '620px' : ''; // sijil menegak muat dalam skrin
     stage.classList.toggle('teks', mode === 'teks');
     badge.hidden = !(mode === 'teks' && tpl.image);
     if (tpl.image) {

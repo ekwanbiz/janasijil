@@ -78,8 +78,7 @@ test('empty preview has no "Belum ada gambar sijil" message', () => {
 
 test('upload button says it takes pictures or PDF, and Word can be picked', () => {
   const html = read('app.html');
-  assert.match(html, /id="fileBtnLabel">Pilih fail \(Gambar atau PDF\)</);
+  assert.match(html, /<label class="design-option upload-tile" id="uploadTile" for="fileInput">[\s\S]*Upload sijil sendiri[\s\S]*Gambar atau PDF[\s\S]*<\/label>/);
   assert.match(html, /accept="[^"]*\.docx[^"]*"/);
   assert.match(html, /Fail Word perlu disimpan sebagai PDF dahulu/);
-  assert.match(read('js/app.js'), /'Pilih fail \(Gambar atau PDF\)'/);
 });

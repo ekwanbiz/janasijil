@@ -54,12 +54,15 @@ for (const [label, viewport] of [['komputer', { width: 1440, height: 900 }], ['t
     assert.equal(await page.textContent('h1'), 'JANA SIJIL');
     await page.click('.btn-start');
     await page.waitForURL('**/app.html');
-    assert.equal(await page.textContent('#fileBtnLabel'), 'Pilih fail (Gambar atau PDF)');
+    assert.match(await page.textContent('#uploadTile'), /Upload sijil sendiri/);
   });
 
-  await check(`[${label}] tab template dipilih dahulu, ada 10 template`, async () => {
-    assert.equal(await page.getAttribute('[data-source="template"]', 'aria-pressed'), 'true');
-    assert.equal(await page.locator('.design-option').count(), 10);
+  await check(`[${label}] langkah 1: Melintang/Menegak, 10 template dan petak Upload sijil sendiri`, async () => {
+    assert.equal(await page.isVisible('[data-orient="landscape"]'), true);
+    assert.equal(await page.isVisible('[data-orient="portrait"]'), true);
+    assert.equal(await page.locator('.design-option[data-design]').count(), 10);
+    assert.equal(await page.isVisible('#uploadTile'), true);
+    assert.equal(await page.getAttribute('#uploadTile', 'for'), 'fileInput');
     assert.equal(await page.isVisible('#designForm'), false);
   });
 
@@ -93,10 +96,17 @@ for (const [label, viewport] of [['komputer', { width: 1440, height: 900 }], ['t
     assert.equal(await page.getAttribute('.design-option[data-design="songket"]', 'aria-pressed'), 'true');
   });
 
-  await check(`[${label}] tab Upload sendiri tunjuk butang pilih fail`, async () => {
-    await page.click('[data-source="upload"]');
-    assert.equal(await page.isVisible('#fileBtnLabel'), true);
-    assert.equal(await page.isVisible('.design-option'), false);
+  await check(`[${label}] tukar ke Menegak: template sama, sijil jadi menegak`, async () => {
+    const before = await page.evaluate(() => JSON.parse(localStorage.getItem('sijil-bulk-print:template:v1')).image);
+    await page.click('[data-orient="portrait"]');
+    await page.waitForFunction((old) => {
+      const t = JSON.parse(localStorage.getItem('sijil-bulk-print:template:v1'));
+      return t.orientation === 'portrait' && t.design.id === 'songket' && t.image !== old;
+    }, before);
+    const box = await page.locator('.stage').boundingBox();
+    assert.ok(box.height > box.width, 'pratonton menegak');
+    assert.equal(await page.inputValue('#df-program'), 'Kejohanan Bola Sepak 2026');
+    assert.equal(await page.getAttribute('[data-orient="portrait"]', 'aria-pressed'), 'true');
   });
 
   await check(`[${label}] fail Word ditolak dengan arahan simpan sebagai PDF`, async () => {

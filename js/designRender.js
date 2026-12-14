@@ -3,6 +3,7 @@
 // dilukis sebagai gambar tidak boleh guna font halaman.
 import { fillSvg } from './designFill.js?v=20261214a';
 import { COMMON_DEFAULTS } from './designs.js?v=20261214a';
+import { designFile } from './designPick.js?v=20261214a';
 
 const FAMILIES = [
   { family: 'Cinzel', file: 'fonts/Cinzel.ttf', weight: '400 900' },
@@ -13,8 +14,8 @@ const FAMILIES = [
   { family: 'Plus Jakarta Sans', file: 'fonts/PlusJakartaSans.ttf', weight: '200 800' },
 ];
 
-const OUT_W = 3508; // A4 melintang ≈ 300 dpi
-const OUT_H = 2480;
+const LONG = 3508; // A4 ≈ 300 dpi
+const SHORT = 2480;
 
 let fontsReady = null;
 
@@ -64,13 +65,13 @@ function fitTexts(doc) {
 /**
  * @param {{file: string, defaults: object}} design
  * @param {Record<string,string>} values  maklumat program yang guru isi
- * @param {{width?: number}} opts  width kecil untuk gambar kecil (pilihan template)
+ * @param {{orientation?: 'landscape'|'portrait', width?: number}} opts  width kecil untuk gambar kecil (pilihan template)
  * @returns {Promise<{ dataUrl: string, width: number, height: number }>}
  */
 export async function renderDesign(design, values, opts = {}) {
   const [fontCss, svgText] = await Promise.all([
     loadFonts(),
-    fetch(design.file).then((r) => { if (!r.ok) throw new Error('Template tidak dapat dimuatkan.'); return r.text(); }),
+    fetch(designFile(design, opts.orientation)).then((r) => { if (!r.ok) throw new Error('Template tidak dapat dimuatkan.'); return r.text(); }),
   ]);
   const filled = fillSvg(svgText, values, { ...COMMON_DEFAULTS, ...design.defaults });
   const doc = new DOMParser().parseFromString(filled, 'image/svg+xml');
@@ -83,8 +84,10 @@ export async function renderDesign(design, values, opts = {}) {
   const img = new Image();
   img.src = svgUrl;
   await img.decode();
-  const width = opts.width || OUT_W;
-  const height = Math.round((width * OUT_H) / OUT_W);
+  const portrait = opts.orientation === 'portrait';
+  const [fullW, fullH] = portrait ? [SHORT, LONG] : [LONG, SHORT];
+  const width = opts.width || fullW;
+  const height = Math.round((width * fullH) / fullW);
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;

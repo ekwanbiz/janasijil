@@ -4,7 +4,7 @@ Cetak sijil beramai-ramai dalam browser. Tak perlu login. Nama dan no. IC murid 
 
 ## Cara guna (5 langkah)
 
-1. **Reka bentuk sijil:** pilih satu daripada 10 template siap dan isi maklumat program (tajuk, sekolah, nama program, tarikh, penandatangan), atau pilih **Upload sendiri** untuk guna sijil dari Canva (PNG, JPG atau PDF) atau gambar kertas sijil kosong.
+1. **Reka bentuk sijil:** pilih Melintang atau Menegak, pilih satu daripada 10 template siap dan isi maklumat program (tajuk, sekolah, nama program, tarikh, penandatangan), atau tekan petak **Upload sijil sendiri** untuk guna sijil dari Canva (PNG, JPG atau PDF) atau gambar kertas sijil kosong.
 2. **Gaya teks:** seret kotak **NAMA** dan **NO. IC** ke tempat yang betul atas sijil, dan tarik bucu kotak untuk ubah saiz. Pilih font, saiz, warna, Tebal atau HURUF BESAR.
 3. **Senarai murid:** salin lajur Nama dan No. IC dari Excel atau Google Sheet, kemudian tampal.
    - **Merah:** No. IC tidak lengkap atau salah (contohnya Excel buang angka 0 di depan, atau tukar IC jadi `5.03121E+11`). App akan beri amaran. Betulkan dalam Excel/Sheet dahulu, kemudian tampal semula.

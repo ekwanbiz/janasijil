@@ -208,3 +208,10 @@ h1, h2 { margin: 0; }
 .design-option[aria-pressed=true] span { color: #0F5E52; }
 .design-form { display: flex; flex-direction: column; gap: 10px; padding: 14px; background: var(--soft); border-radius: 10px; }
 .form-title { margin: 0; font-size: 14px; font-weight: 700; }
+.design-grid.portrait { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.design-grid.portrait .design-option img { aspect-ratio: 2100 / 2970; }
+.upload-tile { align-items: center; justify-content: center; text-align: center; gap: 4px; min-height: 120px; border-style: dashed; cursor: pointer; color: var(--teal); }
+.upload-tile .upload-title { font-size: 13px; font-weight: 700; color: var(--ink); }
+.upload-tile .upload-sub { font-size: 12px; font-weight: 500; color: var(--muted); }
+.upload-tile.dragover, .upload-tile[aria-current=true] { border: 2px solid var(--teal); background: var(--teal-soft); }
+.upload-tile:focus-within { outline: 3px solid #2563EB; outline-offset: 2px; }

@@ -1,21 +1,34 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pickDesign, clearDesign } from '../js/designPick.js';
+import { pickDesign, clearDesign, designFile } from '../js/designPick.js';
 import { DESIGNS } from '../js/designs.js';
 import { defaultTemplate } from '../js/template.js';
 
 const klasik = DESIGNS.find((d) => d.id === 'klasik-emas');
 const sukan = DESIGNS.find((d) => d.id === 'sukan');
 
-test('picking a design sets its id, landscape page and its NAMA/IC boxes', () => {
+test('picking a design in landscape uses its landscape NAMA/IC boxes', () => {
   const t = defaultTemplate();
-  t.orientation = 'portrait';
   pickDesign(t, klasik);
   assert.equal(t.design.id, 'klasik-emas');
   assert.equal(t.orientation, 'landscape');
-  assert.deepEqual(t.fields.nama, klasik.fields.nama);
-  assert.deepEqual(t.fields.ic, klasik.fields.ic);
-  assert.notEqual(t.fields.nama, klasik.fields.nama, 'copied, not shared');
+  assert.deepEqual(t.fields.nama, klasik.landscape.fields.nama);
+  assert.deepEqual(t.fields.ic, klasik.landscape.fields.ic);
+  assert.notEqual(t.fields.nama, klasik.landscape.fields.nama, 'copied, not shared');
+});
+
+test('picking a design in portrait keeps portrait and uses the portrait boxes', () => {
+  const t = defaultTemplate();
+  t.orientation = 'portrait';
+  pickDesign(t, sukan);
+  assert.equal(t.orientation, 'portrait');
+  assert.deepEqual(t.fields.nama, sukan.portrait.fields.nama);
+  assert.deepEqual(t.fields.ic, sukan.portrait.fields.ic);
+});
+
+test('designFile gives the file for the template orientation', () => {
+  assert.equal(designFile(sukan, 'portrait'), 'templates/sukan-menegak.svg');
+  assert.equal(designFile(sukan, 'landscape'), 'templates/sukan.svg');
 });
 
 test('switching design keeps the program details the teacher typed', () => {
