@@ -4,7 +4,7 @@ Cetak sijil beramai-ramai dalam browser. Tak perlu login. Nama dan no. IC murid 
 
 ## Cara guna (5 langkah)
 
-1. **Gambar sijil:** pilih fail sijil (PNG, JPG atau PDF dari Canva), atau ambil gambar kertas sijil kosong guna telefon. Pilih saiz kertas (biasanya A4) dan orientasi.
+1. **Reka bentuk sijil:** pilih satu daripada 10 template siap dan isi maklumat program (tajuk, sekolah, nama program, tarikh, penandatangan), atau pilih **Upload sendiri** untuk guna sijil dari Canva (PNG, JPG atau PDF) atau gambar kertas sijil kosong.
 2. **Gaya teks:** seret kotak **NAMA** dan **NO. IC** ke tempat yang betul atas sijil, dan tarik bucu kotak untuk ubah saiz. Pilih font, saiz, warna, Tebal atau HURUF BESAR.
 3. **Senarai murid:** salin lajur Nama dan No. IC dari Excel atau Google Sheet, kemudian tampal.
    - **Merah:** No. IC tidak lengkap atau salah (contohnya Excel buang angka 0 di depan, atau tukar IC jadi `5.03121E+11`). App akan beri amaran. Betulkan dalam Excel/Sheet dahulu, kemudian tampal semula.
@@ -27,6 +27,8 @@ Cetak sijil beramai-ramai dalam browser. Tak perlu login. Nama dan no. IC murid 
 Gambar sijil, kedudukan kotak dan gaya teks disimpan secara automatik dalam browser komputer yang digunakan. Senarai nama murid tidak disimpan, jadi tampal semula senarai setiap kali buka app.
 
 ## Untuk pembangun
+
+- Template sijil dijana oleh `tools/build-templates.py` (fail `templates/*.svg` dan `js/designs.js`). Ubah skrip itu, kemudian jalankan `python3 tools/build-templates.py`.
 
 - Fail statik sahaja (HTML/CSS/JS), tiada langkah build. Boleh dihoskan di GitHub Pages.
 - Ujian: `npm install`, kemudian `npm test`.

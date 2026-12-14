@@ -11,6 +11,7 @@ export function defaultTemplate() {
     paper: 'A4',
     orientation: 'landscape',
     image: null,
+    design: null, // { id, values } bila guru pilih template siap
     offsetMm: { x: 0, y: 0 },
     fields: {
       nama: { x: 0.15, y: 0.45, w: 0.7, h: 0.08, font: 'montserrat', size: 28, color: '#000000', bold: true, upper: true },
@@ -34,6 +35,15 @@ function normalizeField(f, d) {
   };
 }
 
+function normalizeDesign(d) {
+  if (!isObj(d) || typeof d.id !== 'string' || !d.id) return null;
+  const values = {};
+  if (isObj(d.values)) {
+    for (const [k, v] of Object.entries(d.values)) if (typeof v === 'string') values[k] = v;
+  }
+  return { id: d.id, values };
+}
+
 /** Lengkapkan templat daripada nilai lalai. Pulang null jika bukan templat versi 1. */
 function normalize(t) {
   if (!isObj(t) || t.version !== 1) return null;
@@ -44,6 +54,7 @@ function normalize(t) {
     paper: PAPERS.includes(t.paper) ? t.paper : d.paper,
     orientation: ORIENTATIONS.includes(t.orientation) ? t.orientation : d.orientation,
     image: typeof t.image === 'string' && t.image.startsWith('data:image/') ? t.image : null,
+    design: normalizeDesign(t.design),
     offsetMm: isObj(t.offsetMm) ? { x: num(t.offsetMm.x, 0), y: num(t.offsetMm.y, 0) } : d.offsetMm,
     fields: {
       nama: normalizeField(fields.nama, d.fields.nama),

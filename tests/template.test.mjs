@@ -74,3 +74,25 @@ test('import of JSON that is not a template throws', () => {
   assert.throws(() => importTemplate('[1,2]'), { message: 'Fail templat tidak sah' });
   assert.throws(() => importTemplate('{"version":2}'), { message: 'Fail templat tidak sah' });
 });
+
+test('default template has no ready-made design chosen', () => {
+  assert.equal(defaultTemplate().design, null);
+});
+
+test('chosen design and its program details survive save/load and import', () => {
+  const s = memoryStorage();
+  const t = defaultTemplate();
+  t.design = { id: 'klasik-emas', values: { tajuk: 'SIJIL PENGHARGAAN', program: 'Hari Sukan 2026', ttd2_nama: '' } };
+  saveTemplate(s, t);
+  assert.deepEqual(loadTemplate(s).design, t.design);
+  assert.deepEqual(importTemplate(exportTemplate(t)).design, t.design);
+});
+
+test('bad design data is dropped, non-text values ignored', () => {
+  assert.equal(importTemplate('{"version":1,"design":"x"}').design, null);
+  assert.equal(importTemplate('{"version":1,"design":{"values":{}}}').design, null);
+  assert.deepEqual(
+    importTemplate('{"version":1,"design":{"id":"moden","values":{"program":"Kem","tarikh":5,"x":{"y":1}}}}').design,
+    { id: 'moden', values: { program: 'Kem' } },
+  );
+});

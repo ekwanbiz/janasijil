@@ -42,6 +42,7 @@ async function check(name, fn) {
 
 for (const [label, viewport] of [['komputer', { width: 1440, height: 900 }], ['telefon', { width: 375, height: 812 }]]) {
   const ctx = await browser.newContext({ viewport, acceptDownloads: true, serviceWorkers: 'block' });
+  ctx.setDefaultTimeout(8000);
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -56,6 +57,48 @@ for (const [label, viewport] of [['komputer', { width: 1440, height: 900 }], ['t
     assert.equal(await page.textContent('#fileBtnLabel'), 'Pilih fail (Gambar atau PDF)');
   });
 
+  await check(`[${label}] tab template dipilih dahulu, ada 10 template`, async () => {
+    assert.equal(await page.getAttribute('[data-source="template"]', 'aria-pressed'), 'true');
+    assert.equal(await page.locator('.design-option').count(), 10);
+    assert.equal(await page.isVisible('#designForm'), false);
+  });
+
+  await check(`[${label}] pilih template Songket: gambar sijil + borang maklumat muncul`, async () => {
+    await page.click('.design-option[data-design="songket"]');
+    await page.waitForSelector('#designForm:not([hidden])');
+    await page.waitForFunction(() => {
+      const t = JSON.parse(localStorage.getItem('sijil-bulk-print:template:v1') || '{}');
+      return t.design?.id === 'songket' && t.image?.startsWith('data:image/jpeg');
+    });
+    assert.equal(await page.isVisible('.stage-img'), true);
+    assert.equal(await page.getAttribute('.design-option[data-design="songket"]', 'aria-pressed'), 'true');
+    assert.equal(await page.inputValue('#df-tajuk'), 'SIJIL PENGHARGAAN');
+  });
+
+  await check(`[${label}] isi nama program dan kosongkan penandatangan kedua`, async () => {
+    const before = await page.evaluate(() => JSON.parse(localStorage.getItem('sijil-bulk-print:template:v1')).image);
+    await page.fill('#df-program', 'Kejohanan Bola Sepak 2026');
+    await page.fill('#df-ttd2_nama', '');
+    await page.fill('#df-ttd2_jawatan', '');
+    await page.waitForFunction((old) => {
+      const t = JSON.parse(localStorage.getItem('sijil-bulk-print:template:v1'));
+      return t.design.values.program === 'Kejohanan Bola Sepak 2026' && t.design.values.ttd2_nama === '' && t.image !== old;
+    }, before);
+  });
+
+  await check(`[${label}] muat semula: template dan maklumat kekal`, async () => {
+    await page.reload();
+    await page.waitForSelector('#designForm:not([hidden])');
+    assert.equal(await page.inputValue('#df-program'), 'Kejohanan Bola Sepak 2026');
+    assert.equal(await page.getAttribute('.design-option[data-design="songket"]', 'aria-pressed'), 'true');
+  });
+
+  await check(`[${label}] tab Upload sendiri tunjuk butang pilih fail`, async () => {
+    await page.click('[data-source="upload"]');
+    assert.equal(await page.isVisible('#fileBtnLabel'), true);
+    assert.equal(await page.isVisible('.design-option'), false);
+  });
+
   await check(`[${label}] fail Word ditolak dengan arahan simpan sebagai PDF`, async () => {
     await page.setInputFiles('#fileInput', { name: 'sijil.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: Buffer.from('PK') });
     await page.waitForSelector('#fileError:not([hidden])');
@@ -68,6 +111,7 @@ for (const [label, viewport] of [['komputer', { width: 1440, height: 900 }], ['t
     await page.waitForFunction(() => document.querySelector('#fileName').textContent.includes('sijil-tpl.pdf'));
     assert.equal(await page.isVisible('#fileError'), false);
     assert.equal(await page.isVisible('.stage-img'), true);
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('sijil-bulk-print:template:v1')).design), null);
     await page.click('#removeImageBtn');
     assert.equal(await page.isVisible('.stage-img'), false);
   });

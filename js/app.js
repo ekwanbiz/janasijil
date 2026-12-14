@@ -1,10 +1,14 @@
 // Sambungkan semua bahagian skrin.
-import { parseList } from './parseList.js?v=20261203a';
-import { loadTemplate, saveTemplate } from './template.js?v=20261203a';
-import { FONTS, loadFontBytes } from './fonts.js?v=20261203a';
-import { buildPdf } from './pdfBuilder.js?v=20261203a';
-import { loadTemplateFile } from './templateImage.js?v=20261203a';
-import { initEditor } from './editor.js?v=20261203a';
+import { parseList } from './parseList.js?v=20261214a';
+import { loadTemplate, saveTemplate } from './template.js?v=20261214a';
+import { FONTS, loadFontBytes } from './fonts.js?v=20261214a';
+import { buildPdf } from './pdfBuilder.js?v=20261214a';
+import { loadTemplateFile } from './templateImage.js?v=20261214a';
+import { initEditor } from './editor.js?v=20261214a';
+import { DESIGNS, COMMON_DEFAULTS } from './designs.js?v=20261214a';
+import { FIELDS } from './designFill.js?v=20261214a';
+import { renderDesign } from './designRender.js?v=20261214a';
+import { pickDesign, clearDesign } from './designPick.js?v=20261214a';
 
 const $ = (id) => document.getElementById(id);
 const MODE_KEY = 'sijil-bulk-print:mode';
@@ -36,11 +40,14 @@ function update(fn) {
 
 // ---------- langkah 1: gambar ----------
 async function useFile(file) {
+  setSource('upload');
   $('fileError').hidden = true;
   $('fileName').textContent = 'Sedang membaca…';
   try {
     const img = await loadTemplateFile(file);
+    renderToken++; // batalkan render template yang belum siap
     update((t) => {
+      clearDesign(t);
       t.image = img.dataUrl;
       t.orientation = img.width > img.height ? 'landscape' : 'portrait';
     });
@@ -70,14 +77,15 @@ drop.addEventListener('drop', (e) => {
 $('removeImageBtn').addEventListener('click', () => {
   localStorage.removeItem('sijil-bulk-print:filename');
   $('fileError').hidden = true;
-  update((t) => { t.image = null; });
+  renderToken++;
+  update((t) => { clearDesign(t); });
 });
 $('paperSelect').addEventListener('change', (e) => update((t) => { t.paper = e.target.value; }));
 document.querySelectorAll('[data-orient]').forEach((b) =>
   b.addEventListener('click', () => update((t) => { t.orientation = b.dataset.orient; })));
 
 function renderFile() {
-  const has = !!template.image;
+  const has = !!template.image && !template.design;
   $('dropZone').classList.toggle('has-file', has);
   $('fileName').textContent = has ? (localStorage.getItem('sijil-bulk-print:filename') || 'Gambar sijil') : 'Belum ada gambar';
   $('fileBtnLabel').textContent = has ? 'Tukar' : 'Pilih fail (Gambar atau PDF)';
@@ -85,6 +93,103 @@ function renderFile() {
   $('paperSelect').value = template.paper;
   document.querySelectorAll('[data-orient]').forEach((b) =>
     b.setAttribute('aria-pressed', String(b.dataset.orient === template.orientation)));
+  $('orientField').hidden = !!template.design; // template siap sentiasa melintang
+}
+
+// ---------- langkah 1: template siap ----------
+let source = template.design || !template.image ? 'template' : 'upload';
+let renderToken = 0;
+let renderTimer = null;
+let thumbsDone = false;
+
+function setSource(s) {
+  source = s;
+  document.querySelectorAll('[data-source]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.source === s)));
+  $('templatePanel').hidden = s !== 'template';
+  $('uploadPanel').hidden = s !== 'upload';
+  if (s === 'template') renderThumbs();
+}
+document.querySelectorAll('[data-source]').forEach((b) => b.addEventListener('click', () => setSource(b.dataset.source)));
+
+for (const d of DESIGNS) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'design-option';
+  b.dataset.design = d.id;
+  const img = document.createElement('img');
+  img.alt = '';
+  const span = document.createElement('span');
+  span.textContent = d.label;
+  b.append(img, span);
+  b.addEventListener('click', () => chooseDesign(d));
+  $('designGrid').append(b);
+}
+
+async function renderThumbs() {
+  if (thumbsDone) return;
+  thumbsDone = true;
+  for (const d of DESIGNS) {
+    try {
+      const r = await renderDesign(d, {}, { width: 420 });
+      document.querySelector(`.design-option[data-design="${d.id}"] img`).src = r.dataUrl;
+    } catch (err) {
+      console.error(err);
+    }
+  }
+}
+
+function currentDesign() {
+  return template.design && DESIGNS.find((d) => d.id === template.design.id);
+}
+
+function chooseDesign(d) {
+  pickDesign(template, d);
+  persist();
+  renderAll();
+  refreshDesignImage(0);
+}
+
+async function refreshDesignImage(delay = 400) {
+  clearTimeout(renderTimer);
+  const my = ++renderToken;
+  renderTimer = setTimeout(async () => {
+    const d = currentDesign();
+    if (!d) return;
+    $('designStatus').textContent = 'Menyediakan sijil…';
+    try {
+      const r = await renderDesign(d, template.design.values);
+      if (my !== renderToken || template.design?.id !== d.id) return; // ada perubahan lebih baru
+      template.image = r.dataUrl;
+      persist();
+      editor.setTemplate(template);
+      $('designStatus').textContent = '';
+    } catch (err) {
+      console.error(err);
+      $('designStatus').textContent = 'Sijil tidak dapat disediakan. Muat semula halaman dan cuba lagi.';
+    }
+  }, delay);
+}
+
+$('designForm').addEventListener('submit', (e) => e.preventDefault());
+$('designForm').addEventListener('input', (e) => {
+  const key = e.target.dataset.key;
+  if (!key || !template.design) return;
+  template.design.values[key] = e.target.value;
+  persist();
+  refreshDesignImage();
+});
+
+function renderDesignPanel() {
+  const d = currentDesign();
+  document.querySelectorAll('.design-option').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.design === d?.id)));
+  $('designForm').hidden = !d;
+  if (!d) return;
+  const defaults = { ...COMMON_DEFAULTS, ...d.defaults };
+  for (const k of FIELDS) {
+    const input = $(`df-${k}`);
+    if (document.activeElement === input) continue;
+    input.value = k in template.design.values ? template.design.values[k] : defaults[k] ?? '';
+  }
 }
 
 // ---------- langkah 2: gaya ----------
@@ -289,11 +394,15 @@ function renderPreviewInfo() {
 function renderAll() {
   editor.setTemplate(template);
   renderFile();
+  renderDesignPanel();
   renderStyle();
   renderMode();
   renderPreview();
   renderDownload();
 }
 
+setSource(source);
 renderAll();
 renderList();
+// Template dipilih tetapi gambarnya belum dijana (contohnya storan penuh): jana semula.
+if (template.design && !template.image) refreshDesignImage(0);

@@ -59,7 +59,7 @@ h1, h2 { margin: 0; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 
 .field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
-.field select, .field input[type=number], .field textarea { min-height: 44px; border-radius: 10px; border: 1px solid var(--line-2); padding: 0 10px; font-size: 14px; background: #fff; font-weight: 500; }
+.field select, .field input[type=number], .field input[type=text], .field textarea { min-height: 44px; border-radius: 10px; border: 1px solid var(--line-2); padding: 0 10px; font-size: 14px; background: #fff; font-weight: 500; }
 .field textarea { padding: 10px; line-height: 1.5; resize: vertical; font-size: 13px; }
 .color-input { width: 64px; height: 44px; border: 1px solid var(--line-2); border-radius: 10px; padding: 4px; background: #fff; }
 
@@ -195,3 +195,16 @@ h1, h2 { margin: 0; }
 .credit { margin-top: 28px; text-align: center; font-size: 13px; line-height: 1.6; color: var(--muted); }
 .credit p { margin: 0; }
 .credit strong { color: var(--ink-2); font-weight: 700; }
+
+/* Langkah 1: template siap */
+.source-tabs button { min-height: 44px; }
+.panel { display: flex; flex-direction: column; gap: 12px; }
+.design-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.design-option { display: flex; flex-direction: column; gap: 6px; padding: 6px 6px 8px; border: 1px solid var(--line-2); border-radius: 10px; background: #fff; text-align: left; }
+.design-option:hover { border-color: var(--teal); }
+.design-option img { display: block; width: 100%; aspect-ratio: 2970 / 2100; border-radius: 6px; background: var(--ground); object-fit: cover; }
+.design-option span { font-size: 12px; font-weight: 600; color: var(--ink-2); padding: 0 2px; }
+.design-option[aria-pressed=true] { border: 2px solid var(--teal); padding: 5px 5px 7px; background: var(--teal-soft); }
+.design-option[aria-pressed=true] span { color: #0F5E52; }
+.design-form { display: flex; flex-direction: column; gap: 10px; padding: 14px; background: var(--soft); border-radius: 10px; }
+.form-title { margin: 0; font-size: 14px; font-weight: 700; }
