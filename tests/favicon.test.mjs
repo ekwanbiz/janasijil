@@ -4,7 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
-test('both pages show the BANANA icon in the browser tab', () => {
+test('both pages show the JANA SIJIL icon in the browser tab', () => {
   for (const page of ['index.html', 'app.html']) {
     const html = read(page);
     assert.match(html, /<link rel="icon" type="image\/svg\+xml" href="favicon\.svg">/, page);

@@ -4,11 +4,11 @@ import { readFileSync } from 'node:fs';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
-test('front page shows the BANANA logo and name', () => {
+test('front page shows the JANA SIJIL logo and name', () => {
   const html = read('index.html');
   assert.match(html, /<html lang="ms">/);
-  assert.match(html, /<title>BANANA<\/title>/);
-  assert.match(html, /<h1[^>]*>BANANA<\/h1>/);
+  assert.match(html, /<title>JANA SIJIL<\/title>/);
+  assert.match(html, /<h1[^>]*>JANA SIJIL<\/h1>/);
   assert.match(html, /class="hero-logo"/);
 });
 
@@ -42,8 +42,4 @@ test('front page credits the developer at the bottom', () => {
   const html = read('index.html');
   assert.match(html, /<footer class="credit">[\s\S]*Dibangunkan oleh <strong>Khairul Ikhwan bin Idris<\/strong>[\s\S]*SMK Rantau Panjang[\s\S]*<\/footer>/);
   assert.ok(html.indexOf('class="credit"') > html.indexOf('class="hero cert-frame"'));
-});
-
-test('old name JANA SIJIL no longer shown on either page', () => {
-  for (const p of ['index.html', 'app.html']) assert.doesNotMatch(read(p), /JANA SIJIL/i, p);
 });
