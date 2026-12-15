@@ -51,7 +51,7 @@ for (const [label, viewport] of [['komputer', { width: 1440, height: 900 }], ['t
 
   await check(`[${label}] muka depan → butang Mula buka app`, async () => {
     await page.goto(`${BASE}/`);
-    assert.equal(await page.textContent('h1'), 'JANA SIJIL');
+    assert.equal(await page.textContent('h1'), 'BANANA');
     await page.click('.btn-start');
     await page.waitForURL('**/app.html');
     assert.match(await page.textContent('#uploadTile'), /Upload sijil sendiri/);

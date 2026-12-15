@@ -59,10 +59,10 @@ test('no import/export template buttons on the page', () => {
   assert.doesNotMatch(read('js/app.js'), /importBtn|exportBtn|importInput/);
 });
 
-test('app is named JANA SIJIL', () => {
+test('app is named BANANA', () => {
   const html = read('app.html');
-  assert.match(html, /<title>JANA SIJIL<\/title>/);
-  assert.match(html, /<h1>JANA SIJIL<\/h1>/);
+  assert.match(html, /<title>BANANA<\/title>/);
+  assert.match(html, /<h1>BANANA<\/h1>/);
   assert.doesNotMatch(html, /Sijil Bulk Print/);
 });
 
