@@ -24,7 +24,6 @@ h1, h2 { margin: 0; }
 .topbar { background: #fff; border-bottom: 1px solid var(--line); }
 .topbar-inner { max-width: 1440px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
 .brand { display: flex; gap: 12px; align-items: center; color: inherit; text-decoration: none; }
-.brand:hover h1 { color: var(--teal); }
 .brand-mark { width: 44px; height: 44px; border-radius: 12px; background: var(--teal); display: flex; align-items: center; justify-content: center; }
 .brand h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
 .brand p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
@@ -152,47 +151,7 @@ h1, h2 { margin: 0; }
   .stage-wrap { padding: 12px; }
 }
 
-/* Muka depan */
-.landing { background: var(--ground); }
-.landing-main { max-width: 880px; min-height: 100vh; margin: 0 auto; padding: 40px 24px; display: flex; flex-direction: column; justify-content: center; }
-.hero { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 48px 32px 40px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
-.hero-logo { width: 104px; height: 104px; border-radius: 28px; background: var(--teal); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 28px rgba(15,118,110,0.28); }
-.hero-title { font-size: 44px; font-weight: 800; letter-spacing: 0.02em; color: var(--ink); }
-.hero-sub { margin: 0; max-width: 520px; font-size: 17px; line-height: 1.6; color: var(--ink-2); }
-.btn-start { margin-top: 8px; min-height: 56px; padding: 0 28px; border-radius: 14px; background: var(--teal); color: #fff; font-size: 17px; font-weight: 700; display: inline-flex; gap: 10px; align-items: center; text-decoration: none; }
-.btn-start:hover { background: var(--teal-dark); }
-.hero-points { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.hero-points li { padding: 6px 12px; border-radius: 999px; background: var(--teal-soft); color: #145C4D; font-size: 13px; font-weight: 600; }
-@media (max-width: 640px) {
-  .landing-main { padding: 24px 16px 40px; }
-  .hero { padding: 32px 20px; }
-  .hero-title { font-size: 34px; }
-}
-
-/* Bingkai gaya sijil (muka depan) */
-.cert-frame { position: relative; background: #FFFDF7; border: 0; border-radius: 6px; padding: 80px 64px 84px; box-shadow: 0 0 0 1px #E7DCC0, 0 14px 36px rgba(31,42,40,0.10); }
-.cert-frame::before { content: ''; position: absolute; inset: 14px; border: 5px double #B08D3C; pointer-events: none; }
-.cert-frame::after { content: ''; position: absolute; inset: 26px; border: 1px solid #DCC9A0; pointer-events: none; }
-.cert-frame > * { position: relative; z-index: 1; }
-.cert-frame .corner { position: absolute; z-index: 2; width: 56px; height: 56px; line-height: 0; }
-.corner-tl { left: 30px; top: 30px; }
-.corner-tr { right: 30px; top: 30px; transform: scaleX(-1); }
-.corner-bl { left: 30px; bottom: 30px; transform: scaleY(-1); }
-.corner-br { right: 30px; bottom: 30px; transform: scale(-1, -1); }
-.cert-frame .hero-title::after { content: ''; display: block; width: 120px; height: 2px; margin: 14px auto 0; background: linear-gradient(90deg, transparent, #B08D3C, transparent); }
-@media (max-width: 640px) {
-  .cert-frame { padding: 68px 34px 68px; }
-  .cert-frame .hero-points li { font-size: 12px; }
-  .cert-frame::before { inset: 8px; }
-  .cert-frame::after { inset: 18px; }
-  .cert-frame .corner { width: 40px; height: 40px; }
-  .cert-frame .corner svg { width: 40px; height: 40px; }
-  .corner-tl, .corner-bl { left: 20px; }
-  .corner-tr, .corner-br { right: 20px; }
-  .corner-tl, .corner-tr { top: 20px; }
-  .corner-bl, .corner-br { bottom: 20px; }
-}
-.credit { margin-top: 28px; text-align: center; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.credit { margin: 0 0 32px; text-align: center; font-size: 13px; line-height: 1.6; color: var(--muted); }
 .credit p { margin: 0; }
 .credit strong { color: var(--ink-2); font-weight: 700; }
 

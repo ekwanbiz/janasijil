@@ -49,12 +49,16 @@ for (const [label, viewport] of [['komputer', { width: 1440, height: 900 }], ['t
   page.on('console', (m) => { if (m.type() === 'error' && !/Fail Word/.test(m.text())) errors.push(m.text()); });
   page.on('request', (r) => { if (!r.url().startsWith(BASE) && !/^(data|blob):/.test(r.url())) errors.push(`luar: ${r.url()}`); });
 
-  await check(`[${label}] muka depan → butang Mula buka app`, async () => {
+  await check(`[${label}] link utama terus buka app`, async () => {
     await page.goto(`${BASE}/`);
     assert.equal(await page.textContent('h1'), 'JANA SIJIL');
-    await page.click('.btn-start');
-    await page.waitForURL('**/app.html');
     assert.match(await page.textContent('#uploadTile'), /Upload sijil sendiri/);
+  });
+
+  await check(`[${label}] link lama app.html terus masuk app`, async () => {
+    await page.goto(`${BASE}/app.html`);
+    await page.waitForSelector('#uploadTile');
+    assert.ok(!page.url().endsWith('app.html'), page.url());
   });
 
   await check(`[${label}] langkah 1: Melintang/Menegak, 10 template dan petak Upload sijil sendiri`, async () => {

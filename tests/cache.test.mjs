@@ -5,9 +5,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 // Setiap fail CSS/JS sendiri dipanggil dengan ?v=<versi> yang sama, supaya browser
 // sentiasa muat versi terbaru selepas app dikemas kini (bukan salinan lama dalam cache).
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
-const version = read('app.html').match(/js\/app\.js\?v=([\w.-]+)"/)?.[1];
+const version = read('index.html').match(/js\/app\.js\?v=([\w.-]+)"/)?.[1];
 
-test('app.html loads app.js with a version', () => {
+test('index.html loads app.js with a version', () => {
   assert.ok(version, 'js/app.js?v=… missing');
 });
 

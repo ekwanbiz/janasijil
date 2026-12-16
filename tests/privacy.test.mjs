@@ -12,8 +12,8 @@ test('app source never points at an external host', () => {
   }
 });
 
-test('app.html carries a CSP that blocks other origins', () => {
-  const html = read('app.html');
+test('index.html (the app) carries a CSP that blocks other origins', () => {
+  const html = read('index.html');
   const m = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/);
   assert.ok(m, 'CSP meta missing');
   const csp = m[1];
@@ -28,8 +28,8 @@ test('app.html carries a CSP that blocks other origins', () => {
   ]) assert.ok(csp.includes(part), `CSP missing: ${part}`);
 });
 
-test('app.html is in Malay and loads the vendored libraries', () => {
-  const html = read('app.html');
+test('index.html (the app) is in Malay and loads the vendored libraries', () => {
+  const html = read('index.html');
   assert.match(html, /<html lang="ms">/);
   assert.match(html, /src="vendor\/pdf-lib\.min\.js\?v=[\w.-]+"/);
   assert.match(html, /src="vendor\/fontkit\.umd\.min\.js\?v=[\w.-]+"/);
@@ -42,32 +42,32 @@ test('style.css keeps the hidden attribute effective over display rules', () => 
 });
 
 test('page has a red IC alert and no yellow "dibaiki" wording', () => {
-  const html = read('app.html');
+  const html = read('index.html');
   assert.match(html, /id="icAlert"/);
   assert.match(html, /id="icAlertDownload"/);
   assert.doesNotMatch(html + read('js/app.js'), /dibaiki|Kuning/);
 });
 
 test('list label does not mention APDM', () => {
-  assert.doesNotMatch(read('app.html'), /APDM/);
-  assert.match(read('app.html'), /Tampal senarai murid dari Excel atau Google Sheet \(Nama, No\. IC\)/);
+  assert.doesNotMatch(read('index.html'), /APDM/);
+  assert.match(read('index.html'), /Tampal senarai murid dari Excel atau Google Sheet \(Nama, No\. IC\)/);
 });
 
 test('no import/export template buttons on the page', () => {
-  const html = read('app.html');
+  const html = read('index.html');
   assert.doesNotMatch(html, /importBtn|exportBtn|importInput|Import templat|Eksport templat/);
   assert.doesNotMatch(read('js/app.js'), /importBtn|exportBtn|importInput/);
 });
 
 test('app is named JANA SIJIL', () => {
-  const html = read('app.html');
+  const html = read('index.html');
   assert.match(html, /<title>JANA SIJIL<\/title>/);
   assert.match(html, /<h1>JANA SIJIL<\/h1>/);
   assert.doesNotMatch(html, /Sijil Bulk Print/);
 });
 
 test('step 1 has a Buang button to remove the certificate image', () => {
-  assert.match(read('app.html'), /<button type="button" class="btn btn-sm btn-danger" id="removeImageBtn" hidden>Buang<\/button>/);
+  assert.match(read('index.html'), /<button type="button" class="btn btn-sm btn-danger" id="removeImageBtn" hidden>Buang<\/button>/);
   assert.match(read('js/app.js'), /removeImageBtn/);
 });
 
@@ -77,7 +77,7 @@ test('empty preview has no "Belum ada gambar sijil" message', () => {
 });
 
 test('upload button says it takes pictures or PDF, and Word can be picked', () => {
-  const html = read('app.html');
+  const html = read('index.html');
   assert.match(html, /<label class="design-option upload-tile" id="uploadTile" for="fileInput">[\s\S]*Upload sijil sendiri[\s\S]*Gambar atau PDF[\s\S]*<\/label>/);
   assert.match(html, /accept="[^"]*\.docx[^"]*"/);
   assert.match(html, /Fail Word perlu disimpan sebagai PDF dahulu/);
